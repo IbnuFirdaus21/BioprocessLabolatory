@@ -4,8 +4,11 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Material from "./pages/Material";
-import SafetyInduction from "./pages/SafetyInduction";
-import PracticalDocument from "./pages/PracticalDocument";
+import SafetyInduction from "./pages/practical/SafetyInduction";
+import PracticalSchedules from "./pages/practical/PracticalSchedules";
+import PracticalTeams from "./pages/practical/PracticalTeams";
+import Guidebook from "./pages/practical/Guidebook";
+import Workbook from "./pages/practical/Workbook";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -27,22 +30,10 @@ function AppContent() {
           <Route path="/" element={<Home />} />
           <Route path="/material" element={<Material />} />
           <Route path="/safety-induction" element={<SafetyInduction />} />
-          <Route
-            path="/practical-schedules"
-            element={<PracticalDocument key="schedules" category="schedules" />}
-          />
-          <Route
-            path="/practical-schedules/teams"
-            element={<PracticalDocument key="teams" category="teams" />}
-          />
-          <Route
-            path="/guidebook"
-            element={<PracticalDocument key="guidebook" category="guidebook" />}
-          />
-          <Route
-            path="/workbook"
-            element={<PracticalDocument key="workbook" category="workbook" />}
-          />
+          <Route path="/practical-schedules" element={<PracticalSchedules />} />
+          <Route path="/practical-schedules/teams" element={<PracticalTeams />} />
+          <Route path="/guidebook" element={<Guidebook />} />
+          <Route path="/workbook" element={<Workbook />} />
         </Routes>
       </main>
       <Footer />

@@ -1,7 +1,7 @@
 // Menggunakan util getEmbedUrl yang sudah ada di src/utils/getEmbedsUrl.jsx.
-import { safetyInduction } from "../data/safetyInduction";
-import { getEmbedUrl } from "../utils/getEmbedsUrl";
-import Reveal from "../components/Reveal";
+import { safetyInduction } from "../../data/safetyInduction";
+import { getEmbedUrl } from "../../utils/getEmbedsUrl";
+import Reveal from "../../components/Reveal";
 import "./SafetyInduction.css";
 
 function SafetyInduction() {
