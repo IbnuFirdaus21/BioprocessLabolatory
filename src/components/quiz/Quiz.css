@@ -1,0 +1,73 @@
+.quiz-progress-label { font-size: 13px; font-weight: 600; margin-bottom: 8px !important; }
+.quiz-progress { display: flex; gap: 5px; }
+.quiz-progress span { flex: 1; height: 5px; border-radius: 3px; background: #3a5841; }
+.quiz-progress span.is-done { background: #d8ad55; }
+
+.quiz-number { color: #d8ad55; font-size: 13px; font-weight: 600; }
+.quiz-question { font-size: 18px; font-weight: 600; }
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #3a5841;
+  border-radius: 10px;
+  background: transparent;
+  color: #eef3ee;
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: left;
+}
+
+.quiz-option:disabled { cursor: default; }
+.quiz-letter { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid #b3c5b4; border-radius: 6px; font-size: 12px; }
+.quiz-text { flex: 1; }
+.quiz-tag { font-size: 12px; font-weight: 600; }
+
+.quiz-option.is-selected,
+.quiz-option.is-correct { border-color: #d8ad55; background: rgba(216, 173, 85, 0.14); }
+.quiz-option.is-selected .quiz-letter,
+.quiz-option.is-correct .quiz-letter { background: #d8ad55; border-color: #d8ad55; color: #1b1608; }
+.quiz-option.is-correct .quiz-tag { color: #d8ad55; }
+.quiz-option.is-wrong { border: 1px dashed #de5f52; background: rgba(222, 95, 82, 0.2); }
+.quiz-option.is-wrong .quiz-letter { background: #de5f52; border-color: #de5f52; }
+.quiz-option.is-wrong .quiz-tag { color: #ff9b91; }
+
+.quiz-feedback { border: 1px solid #3a5841; border-radius: 10px; padding: 14px; background: #314e38; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.quiz-good { color: #d8ad55; font-weight: 600; }
+.quiz-bad { color: #ff9b91; font-weight: 600; }
+.quiz-actions { display: flex; justify-content: flex-end; }
+
+.study .quiz-done-title { color: #eef3ee; }
+.quiz-done-title span { color: #d8ad55; }
+
+.result-hero { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 20px; padding: 28px 22px; border-radius: 12px; }
+.result-best { background: linear-gradient(100deg, #356a52, #468566); }
+.result-good { background: linear-gradient(100deg, #8c5f22, #b98a33); }
+.result-low { background: linear-gradient(100deg, #8a333a, #a84a4e); }
+.result-badge { position: absolute; top: 12px; right: 14px; background: rgba(0, 0, 0, 0.25); border-radius: 4px; padding: 4px 8px; font-size: 11px; font-weight: 600; }
+.result-ring { width: 80px; height: 80px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; position: relative; background: conic-gradient(#fff var(--ratio), rgba(255, 255, 255, 0.3) 0); }
+.result-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: rgba(20, 45, 30, 0.75); }
+.result-ring span { position: relative; }
+.result-ring strong { font-size: 22px; }
+.result-points { font-size: 24px; font-weight: 600; }
+
+.result-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; font-size: 13px; }
+.result-chips p { background: #2c4632; border: 1px solid #3a5841; border-radius: 10px; padding: 12px 8px; }
+.result-chips .is-main { border-color: #d8ad55; font-weight: 600; }
+.result-count { text-align: center; font-size: 13px; }
+
+.result-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; font-size: 13px; }
+.result-grid li { display: flex; justify-content: space-between; align-items: center; background: #314e38; border-radius: 8px; padding: 8px 10px; }
+.result-yes, .result-no { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #1b1608; }
+.result-yes { background: #d8ad55; }
+.result-no { background: #de5f52; color: #fff; }
+
+.result-stats { margin: 0; font-size: 13px; }
+.result-stats div { display: flex; justify-content: space-between; padding: 8px 0; }
+.result-stats dd { margin: 0; color: #d8ad55; font-weight: 600; }
+
+.result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.result-share { align-self: center; background: none; border: 0; color: #d8ad55; text-decoration: underline; font-size: 13px; }

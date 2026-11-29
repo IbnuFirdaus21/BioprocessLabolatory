@@ -3,7 +3,9 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Material from "./pages/Material";
+import Material from "./pages/material/Material";
+import MaterialDetail from "./pages/material/MaterialDetail";
+import PracticeQuiz from "./pages/material/PracticeQuiz";
 import SafetyInduction from "./pages/practical/SafetyInduction";
 import PracticalSchedules from "./pages/practical/PracticalSchedules";
 import PracticalTeams from "./pages/practical/PracticalTeams";
@@ -29,6 +31,8 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/material" element={<Material />} />
+          <Route path="/material/:materialId" element={<MaterialDetail />} />
+          <Route path="/material/:materialId/quiz" element={<PracticeQuiz />} />
           <Route path="/safety-induction" element={<SafetyInduction />} />
           <Route path="/practical-schedules" element={<PracticalSchedules />} />
           <Route path="/practical-schedules/teams" element={<PracticalTeams />} />
