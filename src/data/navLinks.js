@@ -8,9 +8,9 @@ export const navLinks = [
     label: "Practical Needs",
     type: "dropdown",
     items: [
-      { label: "Practical Schedules", href: "https://drive.google.com/drive/folders/1UnDNmwSa5_DTrNJletuIkxcraOje5uPL?usp=drive_link" },
-      { label: "Guidebook", href: "https://drive.google.com/drive/folders/19fFd7a_8MiaS6ZM6zOEWvAxe5vbQrT3A?usp=drive_link" },
-      { label: "Workbook", href: "https://drive.google.com/drive/folders/16C9j7YNM0x4o7MjDEDBnGmjAsc5Zss2c?usp=drive_link" },
+      { label: "Practical Schedules", href: "/practical-schedules", internal: true },
+      { label: "Guidebook", href: "/guidebook", internal: true },
+      { label: "Workbook", href: "/workbook", internal: true },
       { label: "Safety Induction", href: "/safety-induction", internal: true },
     ],
   },
