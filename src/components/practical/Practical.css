@@ -13,6 +13,13 @@
   gap: 26px;
 }
 
+/* Menjaga jarak antar elemen di dalam pembungkus animasi */
+.practical-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
 .practical-eyebrow {
   color: #d8ad55;
   font-size: 13px;

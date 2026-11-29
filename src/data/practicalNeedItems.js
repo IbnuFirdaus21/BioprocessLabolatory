@@ -13,13 +13,21 @@ const item = (category, batch, title, fileName) => ({
   status: "published",
 });
 
+// Dokumen yang hanya ada satu selama praktikum berlangsung (tanpa batch)
+const singleItem = (category, title, fileName) => ({
+  id: category,
+  category,
+  title,
+  fileName,
+  fileUrl: "",
+  status: "published",
+});
+
 export const practicalNeedItems = [
   item("schedules", 1, "Batch 1 Revolutif Practical Schedule", "schedule-batch-1.pdf"),
   item("schedules", 2, "Batch 2 Revolutif Practical Schedule", "schedule-batch-2.pdf"),
   item("teams", 1, "Batch 1 Revolutif Teams", "teams-batch-1.pdf"),
   item("teams", 2, "Batch 2 Revolutif Teams", "teams-batch-2.pdf"),
-  item("guidebook", 1, "Batch 1 Revolutif Guidebook", "guidebook-batch-1.pdf"),
-  item("guidebook", 2, "Batch 2 Revolutif Guidebook", "guidebook-batch-2.pdf"),
-  item("workbook", 1, "Batch 1 Revolutif Workbook", "workbook-batch-1.pdf"),
-  item("workbook", 2, "Batch 2 Revolutif Workbook", "workbook-batch-2.pdf"),
+  singleItem("guidebook", "Guidebook", "guidebook.pdf"),
+  singleItem("workbook", "Workbook", "workbook.pdf"),
 ];

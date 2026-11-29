@@ -1,3 +1,4 @@
+import Reveal from "../../components/Reveal";
 import PracticalHeader from "../../components/practical/PracticalHeader";
 import DocumentPanel from "../../components/practical/DocumentPanel";
 import { usePracticalNeed } from "../../hooks/usePracticalNeed";
@@ -11,17 +12,21 @@ function Guidebook() {
   return (
     <section className="practical">
       <div className="practical-wrap">
-        <PracticalHeader
-          title="Guidebook"
-          description="The latest guidebook for your batch. The PDF opens directly on this page, and you can download it too."
-        />
-        <DocumentPanel
-          items={items}
-          failed={failed}
-          selected={selected}
-          onSelect={setSelectedId}
-          legacyFolderUrl={LEGACY_FOLDER_URL}
-        />
+        <Reveal>
+          <PracticalHeader
+            title="Guidebook"
+            description="The guidebook for this practicum. The PDF opens directly on this page, and you can download it too."
+          />
+        </Reveal>
+        <Reveal className="practical-stack" delay={100}>
+          <DocumentPanel
+            items={items}
+            failed={failed}
+            selected={selected}
+            onSelect={setSelectedId}
+            legacyFolderUrl={LEGACY_FOLDER_URL}
+          />
+        </Reveal>
       </div>
     </section>
   );
