@@ -52,7 +52,7 @@
 .result-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: rgba(20, 45, 30, 0.75); }
 .result-ring span { position: relative; }
 .result-ring strong { font-size: 22px; }
-.result-points { font-size: 24px; font-weight: 600; }
+.result-headline { font-size: 20px; font-weight: 600; }
 
 .result-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; font-size: 13px; }
 .result-chips p { background: #2c4632; border: 1px solid #3a5841; border-radius: 10px; padding: 12px 8px; }

@@ -53,8 +53,8 @@
   gap: 12px;
 }
 
-.study .material-card-title { font-size: 17px; }
-.material-card-description { color: #d8ad55; font-size: 13px; flex: 1; }
+.study .material-card-title { font-size: 17px; color: #fff; }
+.material-card-description { color: #fff; font-size: 13px; flex: 1; }
 .material-card-assistant { font-size: 14px; }
 .material-card .btn-study { align-self: flex-start; }
 
@@ -108,6 +108,7 @@
   flex-wrap: wrap;
 }
 
+.study-sidebar-wrap { display: flex; flex-direction: column; gap: 16px; }
 .study-sidebar { align-items: flex-start; gap: 8px; padding: 20px; }
 .study-assistant-name { font-size: 18px; font-weight: 600; }
 

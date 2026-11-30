@@ -4,7 +4,7 @@ function optionState(optionId, selectedId, feedback) {
   return optionId === selectedId ? "is-wrong" : "";
 }
 
-function QuizQuestion({ question, index, total, selectedId, feedback, onSelect, onSubmit, onNext }) {
+function QuizQuestion({ question, index, total, selectedId, feedback, failed, onAnswer, onNext }) {
   const correctOption = question.options.find((o) => o.id === feedback?.correctOptionId);
 
   return (
@@ -31,7 +31,7 @@ function QuizQuestion({ question, index, total, selectedId, feedback, onSelect, 
               className={`quiz-option ${state}`}
               aria-pressed={option.id === selectedId}
               disabled={Boolean(feedback)}
-              onClick={() => onSelect(option.id)}
+              onClick={() => onAnswer(option.id)}
             >
               <span className="quiz-letter">{option.id}</span>
               <span className="quiz-text">{option.text}</span>
@@ -55,17 +55,17 @@ function QuizQuestion({ question, index, total, selectedId, feedback, onSelect, 
           </div>
         )}
 
-        <div className="quiz-actions">
-          {feedback ? (
+        {failed && (
+          <p className="quiz-bad" role="alert">Could not check your answer. Please tap it again.</p>
+        )}
+
+        {feedback && (
+          <div className="quiz-actions">
             <button type="button" className="btn-study" onClick={onNext}>
               {index + 1 >= total ? "See results →" : "Next question →"}
             </button>
-          ) : (
-            <button type="button" className="btn-study" disabled={!selectedId} onClick={onSubmit}>
-              Submit answer
-            </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </>
   );

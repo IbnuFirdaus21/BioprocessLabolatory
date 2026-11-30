@@ -26,7 +26,7 @@ function QuizSession({ material, questions }) {
     <>
       <Reveal>
         <h1>Practice quiz</h1>
-        <p className="study-muted">Not graded. Pick an answer, then submit to see the correct one.</p>
+        <p className="study-muted">Not graded. Tap an answer to check it. You cannot change it afterwards.</p>
       </Reveal>
       <QuizQuestion
         question={questions[quiz.index]}
@@ -34,8 +34,8 @@ function QuizSession({ material, questions }) {
         total={questions.length}
         selectedId={quiz.selectedId}
         feedback={quiz.feedback}
-        onSelect={quiz.setSelectedId}
-        onSubmit={quiz.submit}
+        failed={quiz.failed}
+        onAnswer={quiz.answer}
         onNext={quiz.next}
       />
     </>
