@@ -26,7 +26,7 @@ function QuizSession({ material, questions }) {
     <>
       <Reveal>
         <h1>Practice quiz</h1>
-        <p className="study-muted">Not graded. Tap an answer to check it. You cannot change it afterwards.</p>
+        <p className="study-muted">Not graded. Tap an answer to check it. The next question starts automatically.</p>
       </Reveal>
       <QuizQuestion
         question={questions[quiz.index]}
@@ -36,7 +36,6 @@ function QuizSession({ material, questions }) {
         feedback={quiz.feedback}
         failed={quiz.failed}
         onAnswer={quiz.answer}
-        onNext={quiz.next}
       />
     </>
   );

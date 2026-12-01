@@ -35,7 +35,7 @@ function QuizResult({ material, answers, totalMs, onRestart }) {
   }
 
   return (
-    <>
+    <div className="quiz-result">
       <div>
         <h1 className="quiz-done-title"><span>Quiz</span> completed!</h1>
         <p className="study-muted">Practice mode. This result does not count toward your official score.</p>
@@ -65,7 +65,7 @@ function QuizResult({ material, answers, totalMs, onRestart }) {
         <p><span className="quiz-good">{tier.title}</span> {tier.text}</p>
         <ul className="result-grid">
           {answers.map((answer, i) => (
-            <li key={i}>
+            <li key={i} style={{ animationDelay: `${500 + i * 80}ms` }}>
               Question {i + 1}
               <span className={answer.correct ? "result-yes" : "result-no"} aria-label={answer.correct ? "correct" : "wrong"}>
                 {answer.correct ? "✓" : "✕"}
@@ -93,7 +93,7 @@ function QuizResult({ material, answers, totalMs, onRestart }) {
       </div>
       <button type="button" className="result-share" onClick={share}>Share my results</button>
       <p className="result-count" role="status">{shareNote}</p>
-    </>
+    </div>
   );
 }
 

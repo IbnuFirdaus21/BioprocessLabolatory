@@ -1,6 +1,9 @@
-// Seluruh logika jalannya latihan soal: jawab, lanjut, hitung hasil, ulangi.
-import { useEffect, useRef, useState } from "react";
+// Seluruh logika jalannya latihan soal: jawab, lanjut otomatis, hitung hasil, ulangi.
+import { useCallback, useEffect, useRef, useState } from "react";
 import { periksaJawaban } from "../services/materialService";
+
+// Lama pembahasan tampil sebelum pindah soal. Ubah di sini saja.
+export const AUTO_NEXT_MS = 3000;
 
 export function useQuiz(materialId, questions) {
   const [index, setIndex] = useState(0);
@@ -9,12 +12,10 @@ export function useQuiz(materialId, questions) {
   const [failed, setFailed] = useState(false);
   const [answers, setAnswers] = useState([]); // [{ correct, ms }]
   const [totalMs, setTotalMs] = useState(null); // terisi = kuis selesai
-  const startedAt = useRef(0);
   const questionAt = useRef(0);
   const busy = useRef(false);
 
   useEffect(() => {
-    startedAt.current = Date.now();
     questionAt.current = Date.now();
   }, []);
 
@@ -37,16 +38,25 @@ export function useQuiz(materialId, questions) {
     }
   }
 
-  function next() {
+  const next = useCallback(() => {
     if (index + 1 >= questions.length) {
-      setTotalMs(Date.now() - startedAt.current);
+      // Hanya waktu menjawab, jeda otomatis tidak ikut dihitung
+      setTotalMs(answers.reduce((sum, item) => sum + item.ms, 0));
       return;
     }
     setIndex(index + 1);
     setSelectedId(null);
     setFeedback(null);
     questionAt.current = Date.now();
-  }
+  }, [index, questions.length, answers]);
+
+  // Pindah otomatis setelah jawaban tampil. Memakai timer, bukan akhir animasi CSS,
+  // karena pengguna "reduce motion" durasi animasinya dipotong menjadi nyaris nol.
+  useEffect(() => {
+    if (!feedback || totalMs !== null) return undefined;
+    const timer = setTimeout(next, AUTO_NEXT_MS);
+    return () => clearTimeout(timer);
+  }, [feedback, totalMs, next]);
 
   function restart() {
     setIndex(0);
@@ -54,9 +64,8 @@ export function useQuiz(materialId, questions) {
     setFeedback(null);
     setAnswers([]);
     setTotalMs(null);
-    startedAt.current = Date.now();
     questionAt.current = Date.now();
   }
 
-  return { index, selectedId, feedback, failed, answers, totalMs, answer, next, restart };
+  return { index, selectedId, feedback, failed, answers, totalMs, answer, restart };
 }
