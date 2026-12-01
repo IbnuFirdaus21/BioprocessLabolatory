@@ -6,6 +6,8 @@ import Home from "./pages/Home";
 import Material from "./pages/material/Material";
 import MaterialDetail from "./pages/material/MaterialDetail";
 import PracticeQuiz from "./pages/material/PracticeQuiz";
+import Scores from "./pages/results/Scores";
+import Points from "./pages/results/Points";
 import SafetyInduction from "./pages/practical/SafetyInduction";
 import PracticalSchedules from "./pages/practical/PracticalSchedules";
 import PracticalTeams from "./pages/practical/PracticalTeams";
@@ -38,6 +40,8 @@ function AppContent() {
           <Route path="/practical-schedules/teams" element={<PracticalTeams />} />
           <Route path="/guidebook" element={<Guidebook />} />
           <Route path="/workbook" element={<Workbook />} />
+          <Route path="/scores" element={<Scores />} />
+          <Route path="/points" element={<Points />} />
         </Routes>
       </main>
       <Footer />

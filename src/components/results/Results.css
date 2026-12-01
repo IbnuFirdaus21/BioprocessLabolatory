@@ -1,0 +1,42 @@
+/* Halaman Scores dan Points. Warna mengikuti Figma. */
+.results { background: #1d3423; color: #eef3ee; min-height: calc(100vh - var(--nav-height)); padding: 48px 24px; }
+.results-wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+.results-stack { display: flex; flex-direction: column; gap: 26px; }
+.results p { margin: 0; }
+
+.results h1 { font-family: var(--font-body); font-weight: 600; font-size: clamp(28px, 5vw, 40px); line-height: 1.4; color: #ecc995; }
+.results h2 { font-family: var(--font-body); font-weight: 600; font-size: 15px; color: #ecc995; margin-bottom: 8px; }
+.results-eyebrow { color: #d8ad55; font-size: 13px; }
+.results-muted { color: #b3c5b4; font-size: 15px; }
+
+.results-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.results-tabs { display: flex; gap: 8px; }
+.results-tabs a { padding: 8px 18px; border: 1px solid #3a5841; border-radius: 99px; font-size: 14px; color: #eef3ee; }
+.results-tabs a.active { background: #d8ad55; border-color: #d8ad55; color: #1b1608; font-weight: 600; }
+
+.results-search { width: 320px; max-width: 100%; height: 42px; padding: 0 14px; border: 1px solid #3a5841; border-radius: 10px; background: #2c4632; color: #eef3ee; font-family: var(--font-body); font-size: 14px; }
+.results-search::placeholder { color: #b3c5b4; }
+
+.results-card { background: #2c4632; border: 1px solid #3a5841; border-radius: 16px; padding: 20px; min-width: 0; }
+.results-scroll { overflow-x: auto; }
+
+.results-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+.results-table th, .results-table td { padding: 13px 12px; white-space: nowrap; text-align: left; }
+.results-table thead th { color: #b3c5b4; font-size: 13px; font-weight: 600; }
+.results-table tbody th { font-weight: 600; position: sticky; left: 0; background: #2c4632; }
+.results-table tbody tr:nth-child(even),
+.results-table tbody tr:nth-child(even) th { background: #314d38; }
+.results-table .results-note { white-space: normal; min-width: 180px; }
+
+.results-total-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.results-totals { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #b3c5b4; }
+.results-totals strong { color: #eef3ee; }
+
+.results-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.results-button { padding: 11px 20px; border-radius: 10px; background: #d8ad55; color: #1b1608; font-size: 14px; font-weight: 600; }
+
+@media (max-width: 600px) {
+  .results { padding: 32px 16px; }
+  .results-card { padding: 12px; }
+  .results-search { width: 100%; }
+}
