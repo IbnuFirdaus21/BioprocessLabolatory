@@ -1,40 +1,52 @@
-import { useState } from "react";
 import ResultLayout from "../../components/results/ResultLayout";
+import StudentFilters from "../../components/results/StudentFilters";
 import PointTable from "../../components/results/PointTable";
-import PointTotals from "../../components/results/PointTotals";
+import GroupTotals from "../../components/results/GroupTotals";
 import SpreadsheetFallback from "../../components/results/SpreadsheetFallback";
 import {
   daftarPoin,
-  hitungTotalPoinIndividu,
+  daftarPraktikan,
   hitungTotalPoinKelompok,
 } from "../../services/resultService";
 import { useAsyncData } from "../../hooks/useAsyncData";
-import { matchName } from "../../utils/matchName";
+import { useStudentFilter } from "../../hooks/useStudentFilter";
+import { groupName } from "../../utils/studentGroup";
 import { pointSpreadsheetUrl } from "../../data/resultSpreadsheets";
 
 function Points() {
-  const [query, setQuery] = useState("");
-  const { data, failed } = useAsyncData(daftarPoin);
-  const rows = data?.filter((row) => matchName(row.student.name, query)) ?? [];
+  const people = useAsyncData(daftarPraktikan);
+  const points = useAsyncData(daftarPoin);
+  const filter = useStudentFilter(people.data);
+  const ready = people.data && points.data;
+  const published = people.data?.students.length > 0;
+  const violations = points.data ?? [];
 
-  // Total kelompok dihitung dari SEMUA data, bukan hasil pencarian,
-  // supaya mencari satu nama tidak mengecilkan total kelompoknya
-  const shownGroups = new Set(rows.map((row) => `${row.student.batchId}/${row.student.groupName}`));
-  const groupTotals = hitungTotalPoinKelompok(data ?? []).filter((g) => shownGroups.has(g.id));
+  const students = filter.students.filter((s) => violations.some((v) => v.studentId === s.id));
+
+  const groupTotals = [...new Set(students.map(groupName))].map((label) => ({
+    label,
+    total: hitungTotalPoinKelompok(violations, filter.inBatch.filter((s) => groupName(s) === label)),
+  }));
 
   return (
     <ResultLayout
       description="Violation points recorded by the assistants. Totals are calculated automatically."
-      query={query}
-      onQueryChange={setQuery}
+      query={filter.query}
+      onQueryChange={filter.setQuery}
     >
-      {failed && <p>Could not load the points.</p>}
-      {data?.length === 0 && <SpreadsheetFallback label="Points" href={pointSpreadsheetUrl} />}
-      {data?.length > 0 && rows.length === 0 && <p role="status">No record matches that name.</p>}
-      {rows.length > 0 && (
+      {(people.failed || points.failed) && <p>Could not load the points.</p>}
+      {people.data && !published && <SpreadsheetFallback label="Points" href={pointSpreadsheetUrl} />}
+      {ready && published && (
         <>
-          <PointTable rows={rows} />
-          <PointTotals individual={hitungTotalPoinIndividu(rows)} group={groupTotals} />
+          <StudentFilters filter={filter} />
+          {students.length > 0 ? (
+            <>
+              <PointTable students={students} violations={violations} />
+              <GroupTotals items={groupTotals} />
+            </>
+          ) : (
+            <p role="status">No violation record matches these filters.</p>
+          )}
         </>
       )}
     </ResultLayout>

@@ -1,3 +1,6 @@
+import StudentCell from "./StudentCell";
+import { formatDate } from "../../utils/formatDate";
+
 const STAGES = [
   ["pretest", "Pre-test"],
   ["proposal", "Proposal"],
@@ -7,28 +10,41 @@ const STAGES = [
   ["oralExam", "Oral Exam"],
 ];
 
-function ScoreTable({ rows }) {
+// students = baris tabel; scores = nilai untuk SATU materi yang dipilih
+function ScoreTable({ students, scores }) {
   return (
     <div className="results-card results-scroll" tabIndex={0} role="region" aria-label="Scores table">
       <table className="results-table">
         <thead>
           <tr>
-            <th scope="col">Name</th>
+            <th scope="col">Student</th>
             {STAGES.map(([key, label]) => (
               <th scope="col" key={key}>{label}</th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          {rows.map(({ student, materialId, stages }) => (
-            <tr key={`${student.id}-${materialId}`}>
-              <th scope="row">{student.name}</th>
-              {STAGES.map(([key]) => (
-                <td key={key}>{stages[key] ?? <span className="results-muted">–</span>}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
+        {students.map((student) => {
+          const stages = scores.find((row) => row.studentId === student.id)?.stages ?? {};
+          return (
+            <tbody key={student.id}>
+              <tr>
+                <th scope="row"><StudentCell student={student} /></th>
+                {STAGES.map(([key]) => (
+                  <td key={key}>
+                    {stages[key] ? (
+                      <>
+                        <span className="score-value">{stages[key].value}</span>
+                        <span className="score-date">{formatDate(stages[key].date)}</span>
+                      </>
+                    ) : (
+                      <span className="score-date">–</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          );
+        })}
       </table>
     </div>
   );

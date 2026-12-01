@@ -1,33 +1,50 @@
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+import StudentCell from "./StudentCell";
+import { hitungTotalPoinIndividu } from "../../services/resultService";
+import { materialItems } from "../../data/materialItems";
+import { formatDate } from "../../utils/formatDate";
 
-function PointTable({ rows }) {
+function categoryLabel({ category, materialId }) {
+  const material = materialItems.find((m) => m.id === materialId);
+  return material ? `${category}: ${material.name}` : category;
+}
+
+// Satu blok per praktikan. Nama dan total ditulis sekali (rowSpan).
+function PointTable({ students, violations }) {
   return (
     <div className="results-card results-scroll" tabIndex={0} role="region" aria-label="Points table">
       <table className="results-table">
         <thead>
           <tr>
-            {["Name", "Group", "Category", "Date", "Points", "Note"].map((label) => (
+            {["Student", "Total", "Category", "Date", "Points", "Note"].map((label) => (
               <th scope="col" key={label}>{label}</th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id}>
-              <th scope="row">{row.student.name}</th>
-              <td>{row.student.groupName}</td>
-              <td>{row.category}</td>
-              <td>{dateFormat.format(new Date(row.date))}</td>
-              <td>{row.points}</td>
-              <td className="results-note">{row.note}</td>
-            </tr>
-          ))}
-        </tbody>
+        {students.map((student) => {
+          const rows = violations.filter((row) => row.studentId === student.id);
+          return (
+            <tbody key={student.id}>
+              {rows.map((row, i) => (
+                <tr key={row.id}>
+                  {i === 0 && (
+                    <>
+                      <th scope="rowgroup" rowSpan={rows.length}>
+                        <StudentCell student={student} />
+                      </th>
+                      <td rowSpan={rows.length} className="point-total">
+                        {hitungTotalPoinIndividu(violations, student.id)}
+                      </td>
+                    </>
+                  )}
+                  <td>{categoryLabel(row)}</td>
+                  <td>{formatDate(row.date)}</td>
+                  <td>{row.points}</td>
+                  <td className="results-note">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          );
+        })}
       </table>
     </div>
   );

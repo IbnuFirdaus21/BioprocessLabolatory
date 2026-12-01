@@ -1,36 +1,52 @@
-// CONTOH FIKTIF untuk pengembangan/demo. Jangan isi dengan data praktikan asli:
+// CONTOH FIKTIF untuk pengembangan/demo. Jangan isi dengan data atau foto praktikan asli:
 // repo ini publik dan riwayat git tidak ikut terhapus.
 // Dibungkus fungsi agar tidak ikut masuk ke build produksi.
 export function getResultSamples() {
-  const students = [
-    { id: "s1", name: "Sample Student A", batchId: "batch-1", groupName: "1-MONDAY" },
-    { id: "s2", name: "Sample Student B", batchId: "batch-1", groupName: "1-MONDAY" },
-    { id: "s3", name: "Sample Student C", batchId: "batch-1", groupName: "2-MONDAY" },
-    { id: "s4", name: "Sample Student D", batchId: "batch-1", groupName: "2-MONDAY" },
+  const batches = [
+    { id: "batch-2", name: "Batch 2 (sample)" },
+    { id: "batch-1", name: "Batch 1 (sample)" },
   ];
 
-  // null = belum dinilai
-  const score = (studentId, pretest, proposal, data, report, review, oralExam) => ({
-    studentId,
-    materialId: "alcohol",
-    stages: { pretest, proposal, data, report, review, oralExam },
+  // photoUrl kosong = tampil siluet. Nanti diisi URL pasfoto dari CMS.
+  const student = (id, letter, batchId, day, groupNumber) => ({
+    id, name: `Sample Student ${letter}`, nim: `000000${id}`, photoUrl: "", batchId, day, groupNumber,
   });
-  const scores = [
-    score("s1", 95, 88, 85, 90, null, null),
-    score("s2", 95, 80, null, null, null, null),
-    score("s3", 90, 92, 88, 91, 87, 89),
-    score("s4", null, null, null, null, null, null),
+  const students = [
+    student("01", "A", "batch-2", "Monday", 1),
+    student("02", "B", "batch-2", "Monday", 1),
+    student("03", "C", "batch-2", "Monday", 2),
+    student("04", "D", "batch-2", "Tuesday", 1),
+    student("05", "E", "batch-1", "Monday", 1),
   ];
 
-  const point = (id, studentId, category, date, points, note) => ({
-    id, studentId, category, date, points, note,
+  const on = (value, date) => ({ value, date });
+  const score = (studentId, materialId, stages) => ({ studentId, materialId, stages });
+  const scores = [
+    score("01", "alcohol", {
+      pretest: on(95, "2026-10-26"), proposal: on(88, "2026-10-28"),
+      data: on(85, "2026-11-02"), report: on(90, "2026-11-09"),
+    }),
+    score("02", "alcohol", { pretest: on(95, "2026-10-26"), proposal: on(80, "2026-10-28") }),
+    score("03", "alcohol", {
+      pretest: on(90, "2026-10-26"), proposal: on(92, "2026-10-28"), data: on(88, "2026-11-02"),
+      report: on(91, "2026-11-09"), review: on(87, "2026-11-12"), oralExam: on(89, "2026-11-16"),
+    }),
+    score("01", "citric-acid", { pretest: on(78, "2026-11-10") }),
+    score("05", "alcohol", { pretest: on(84, "2026-09-07") }),
+  ];
+
+  // materialId null = pelanggaran non-materi
+  const point = (id, studentId, category, materialId, date, points, note) => ({
+    id, studentId, category, materialId, date, points, note,
   });
   const violationPoints = [
-    point("v1", "s1", "Registration", "2026-10-26", 5, "Late to registration"),
-    point("v2", "s2", "Pre-test", "2026-10-27", 10, "Missing safety goggles"),
-    point("v3", "s3", "Closing", "2026-11-02", 5, "Late to closing"),
-    point("v4", "s3", "Masteran", "2026-11-03", 5, "Late submission"),
+    point("v1", "01", "Registration", null, "2026-10-19", 5, "Late to registration"),
+    point("v2", "01", "Material", "alcohol", "2026-11-02", 10, "Missing safety goggles"),
+    point("v3", "02", "Pre-test", null, "2026-10-26", 10, "Late to pre-test"),
+    point("v4", "03", "Closing", null, "2026-11-02", 5, "Late to closing"),
+    point("v5", "04", "Masteran", null, "2026-11-03", 5, "Late submission"),
+    point("v6", "05", "Registration", null, "2026-09-01", 5, "Late to registration"),
   ];
 
-  return { students, scores, violationPoints };
+  return { batches, students, scores, violationPoints };
 }

@@ -1,37 +1,34 @@
 // Satu-satunya tempat halaman Scores dan Points mengambil data.
 // Nama daftarNilai, hitungTotalPoinIndividu, hitungTotalPoinKelompok mengikuti RTM.
-// daftarPoin belum ada di RTM.
+// daftarPraktikan dan daftarPoin belum ada di RTM.
 import { getResultSamples } from "../data/resultSamples";
 
 const showSamples = import.meta.env.DEV || import.meta.env.VITE_SHOW_SAMPLES === "true";
-const db = showSamples ? getResultSamples() : { students: [], scores: [], violationPoints: [] };
+const db = showSamples
+  ? getResultSamples()
+  : { batches: [], students: [], scores: [], violationPoints: [] };
 
-const withStudent = (row) => ({ ...row, student: db.students.find((s) => s.id === row.studentId) });
+// batches diurutkan dari yang terbaru
+export async function daftarPraktikan() {
+  return { batches: db.batches, students: db.students };
+}
 
-export async function daftarNilai() {
-  return db.scores.map(withStudent);
+export async function daftarNilai(materialId) {
+  return db.scores.filter((row) => row.materialId === materialId);
 }
 
 export async function daftarPoin() {
-  return db.violationPoints.map(withStudent);
+  return db.violationPoints;
 }
 
-// Total dihitung dari daftar yang diberikan. Nanti bisa dipindah ke backend.
-export function hitungTotalPoinIndividu(rows) {
-  const totals = new Map();
-  for (const { student, points } of rows) {
-    const current = totals.get(student.id) ?? { id: student.id, label: student.name, total: 0 };
-    totals.set(student.id, { ...current, total: current.total + points });
-  }
-  return [...totals.values()];
+const sum = (rows) => rows.reduce((total, row) => total + row.points, 0);
+
+export function hitungTotalPoinIndividu(violations, studentId) {
+  return sum(violations.filter((row) => row.studentId === studentId));
 }
 
-export function hitungTotalPoinKelompok(rows) {
-  const totals = new Map();
-  for (const { student, points } of rows) {
-    const key = `${student.batchId}/${student.groupName}`;
-    const current = totals.get(key) ?? { id: key, label: student.groupName, total: 0 };
-    totals.set(key, { ...current, total: current.total + points });
-  }
-  return [...totals.values()];
+// members = SEMUA anggota kelompok, bukan hanya yang lolos pencarian
+export function hitungTotalPoinKelompok(violations, members) {
+  const ids = new Set(members.map((m) => m.id));
+  return sum(violations.filter((row) => ids.has(row.studentId)));
 }
