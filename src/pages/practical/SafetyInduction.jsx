@@ -1,10 +1,23 @@
 // Menggunakan util getEmbedUrl yang sudah ada di src/utils/getEmbedsUrl.jsx.
-import { safetyInduction } from "../../data/safetyInduction";
+import { usePracticalNeed } from "../../hooks/usePracticalNeed";
 import { getEmbedUrl } from "../../utils/getEmbedsUrl";
 import Reveal from "../../components/Reveal";
 import "./SafetyInduction.css";
 
 function SafetyInduction() {
+  const { items, selected: safetyInduction } = usePracticalNeed("safety-induction");
+
+  if (!items) return null;
+  if (!safetyInduction) {
+    return (
+      <section className="safety-induction textured">
+        <div className="container safety-induction-wrap">
+          <p className="safety-induction-description">Video belum tersedia.</p>
+        </div>
+      </section>
+    );
+  }
+
   const embedUrl = getEmbedUrl(safetyInduction.videoUrl);
 
   return (

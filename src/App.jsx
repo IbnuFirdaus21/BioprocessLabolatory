@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -8,6 +8,10 @@ import MaterialDetail from "./pages/material/MaterialDetail";
 import PracticeQuiz from "./pages/material/PracticeQuiz";
 import Scores from "./pages/results/Scores";
 import Points from "./pages/results/Points";
+
+// CMS belum punya login, jadi hanya ada di `npm run dev` atau build demo (Preview)
+const CMS_ENABLED = import.meta.env.DEV || import.meta.env.VITE_SHOW_SAMPLES === "true";
+const CmsPracticalNeeds = CMS_ENABLED ? lazy(() => import("./pages/admin/CmsPracticalNeeds")) : null;
 import SafetyInduction from "./pages/practical/SafetyInduction";
 import PracticalSchedules from "./pages/practical/PracticalSchedules";
 import PracticalTeams from "./pages/practical/PracticalTeams";
@@ -25,6 +29,19 @@ function ScrollToTop() {
 }
 
 function AppContent() {
+  const { pathname } = useLocation();
+
+  // CMS punya kerangka sendiri, tanpa navbar dan footer praktikan
+  if (CMS_ENABLED && pathname.startsWith("/admin")) {
+    return (
+      <Suspense fallback={<p>Loading…</p>}>
+        <Routes>
+          <Route path="/admin/practical-needs" element={<CmsPracticalNeeds />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <ScrollToTop />
