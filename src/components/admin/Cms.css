@@ -10,15 +10,15 @@
 .cms-top img { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 50%; }
 .cms-brand { font-weight: 600; font-size: 16px; }
 .cms-tag { background: #f0d5a8; color: #1b3624; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-.cms-view { margin-left: auto; color: #fff; text-decoration: underline; font-size: 13px; }
 .cms .cms-warning { background: #fff3d6; color: #6b4a00; padding: 8px 24px; font-size: 13px; }
 
 .cms-body { display: flex; align-items: stretch; min-height: calc(100vh - 100px); }
 .cms-menu { width: 240px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-right: 1px solid #eadfc4; }
 .cms-menu-label { font-size: 11px; font-weight: 600; color: #68756b; }
-.cms-menu-item { padding: 10px 12px; border-radius: 8px; font-weight: 600; }
+.cms-menu-item { display: block; padding: 10px 12px; border-radius: 8px; font-weight: 600; color: #4d5c51; text-decoration: none; }
+.cms-menu-item:hover { background: #fbf4e6; }
+.cms-menu-button { width: 100%; border: 0; background: none; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .cms-menu-item.is-active { background: #2d5239; color: #fff; }
-.cms-menu-item.is-disabled { color: #9aa39c; cursor: not-allowed; }
 .cms-menu-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
 
 .cms-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px; }
@@ -77,7 +77,8 @@
 @media (max-width: 800px) {
   .cms-body { flex-direction: column; }
   .cms-menu { width: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #eadfc4; padding: 8px 12px; white-space: nowrap; }
-  .cms-menu-label, .cms-menu-bottom { display: none; }
+  .cms-menu-label { display: none; }
+  .cms-menu-bottom { margin-top: 0; flex-direction: row; }
   .cms-content { padding: 20px 16px; }
   .cms-filters, .cms-grid { grid-template-columns: 1fr; }
   .cms-top { padding: 8px 12px; flex-wrap: wrap; }

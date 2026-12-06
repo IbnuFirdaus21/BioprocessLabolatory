@@ -1,0 +1,33 @@
+/* Bagian bersama halaman CMS: kartu, kolom isian, toggle, tombol kecil */
+.cms-card { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; border: 1px solid #eadfc4; border-radius: 16px; background: #fff; }
+.cms-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.cms-card h2 { font-size: 18px; }
+.cms-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.cms-field { display: flex; flex-direction: column; min-width: 0; }
+.cms-field textarea.cms-input { resize: vertical; }
+.cms-input[aria-invalid="true"] { border-color: #b8473f; }
+.cms-notice { padding: 10px 14px; border-radius: 10px; background: #e0efe3; color: #2d5239; }
+.cms-notice.is-error { background: #fdeaea; color: #b8473f; }
+.cms-button.is-small { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.cms-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cms-photo { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; background: #fbf4e6; }
+.cms-photo-picker { display: block; padding: 22px 16px; border: 2px dashed #eadfc4; border-radius: 12px; background: #fbf4e6; text-align: center; color: #4d5c51; cursor: pointer; }
+.cms-photo-picker:focus-within { outline: 2px solid #2d5239; }
+.cms-photo-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.cms-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.cms-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cms-toggle-track { width: 40px; height: 22px; border-radius: 99px; background: #c9cfc9; position: relative; transition: background 0.2s; flex-shrink: 0; }
+.cms-toggle-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.cms-toggle input:checked + .cms-toggle-track { background: #2d5239; }
+.cms-toggle input:checked + .cms-toggle-track::after { transform: translateX(18px); }
+.cms-toggle input:focus-visible + .cms-toggle-track { outline: 2px solid #1b3624; outline-offset: 2px; }
+
+.cms-password { position: relative; }
+.cms-password .cms-input { padding-right: 44px; }
+.cms-password button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: #68756b; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-toggle-track, .cms-toggle-track::after { transition: none; }
+}
+.cms-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

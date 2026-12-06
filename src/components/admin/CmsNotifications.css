@@ -1,0 +1,15 @@
+.cms-top .cms-bell { margin-left: auto; position: relative; }
+.cms-bell-button { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.cms-bell-button:hover, .cms-bell-button[aria-expanded="true"] { background: rgba(255, 255, 255, 0.15); }
+.cms-bell-count { position: absolute; top: 2px; right: 2px; min-width: 16px; padding: 0 4px; border-radius: 99px; background: #f0d5a8; color: #1b3624; font-size: 10px; font-weight: 700; line-height: 16px; }
+.cms-bell-panel { position: absolute; z-index: 20; top: 48px; right: 0; width: min(380px, calc(100vw - 24px)); max-height: 70vh; overflow-y: auto; background: #fff; color: #1b3624; border: 1px solid #eadfc4; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); }
+.cms-bell-panel header { display: flex; align-items: center; gap: 4px; padding: 12px 14px; }
+.cms-bell-panel h2 { flex: 1; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.cms-bell-panel header button, .cms-bell-panel header a { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #1b3624; text-decoration: none; }
+.cms-bell-panel header button:hover, .cms-bell-panel header a:hover { background: #fbf4e6; }
+.cms-bell-panel ul { list-style: none; margin: 0; padding: 0; }
+.cms-bell-panel li { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-top: 1px solid #eadfc4; font-size: 13px; }
+.cms-bell-panel li.is-unread { background: #fbf4e6; }
+.cms-bell-panel li.is-unread strong::before { content: "● "; font-size: 9px; }
+.cms-bell-panel li span, .cms-bell-panel li time { color: #68756b; font-size: 12px; }
+.cms-bell-panel li button { align-self: flex-end; border: 0; background: none; color: #2d5239; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }

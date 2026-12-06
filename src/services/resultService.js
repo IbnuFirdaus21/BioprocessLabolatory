@@ -32,3 +32,20 @@ export function hitungTotalPoinKelompok(violations, members) {
   const ids = new Set(members.map((m) => m.id));
   return sum(violations.filter((row) => ids.has(row.studentId)));
 }
+
+// CMS: isi atau hapus nilai satu tahap. value null = hapus nilai.
+// SEMENTARA: mengubah data di memori yang sama dengan halaman Scores.
+export async function ubahNilai(materialId, studentIds, stage, value) {
+  const date = new Date().toISOString().slice(0, 10);
+  for (const studentId of studentIds) {
+    let row = db.scores.find((r) => r.studentId === studentId && r.materialId === materialId);
+    if (!row) {
+      row = { studentId, materialId, stages: {} };
+      db.scores.push(row);
+    }
+    const stages = { ...row.stages };
+    if (value === null) delete stages[stage];
+    else stages[stage] = { value, date };
+    row.stages = stages;
+  }
+}

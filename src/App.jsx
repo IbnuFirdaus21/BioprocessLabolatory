@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -8,15 +8,19 @@ import MaterialDetail from "./pages/material/MaterialDetail";
 import PracticeQuiz from "./pages/material/PracticeQuiz";
 import Scores from "./pages/results/Scores";
 import Points from "./pages/results/Points";
-
-// CMS belum punya login, jadi hanya ada di `npm run dev` atau build demo (Preview)
-const CMS_ENABLED = import.meta.env.DEV || import.meta.env.VITE_SHOW_SAMPLES === "true";
-const CmsPracticalNeeds = CMS_ENABLED ? lazy(() => import("./pages/admin/CmsPracticalNeeds")) : null;
 import SafetyInduction from "./pages/practical/SafetyInduction";
 import PracticalSchedules from "./pages/practical/PracticalSchedules";
 import PracticalTeams from "./pages/practical/PracticalTeams";
 import Guidebook from "./pages/practical/Guidebook";
 import Workbook from "./pages/practical/Workbook";
+
+// CMS memakai login DEMO (bukan keamanan), jadi hanya ada di `npm run dev` atau build demo (Preview)
+const CMS_ENABLED = import.meta.env.DEV || import.meta.env.VITE_SHOW_SAMPLES === "true";
+const cms = (load) => (CMS_ENABLED ? lazy(load) : null);
+const RequireAuth = cms(() => import("./components/admin/RequireAuth"));
+const CmsLogin = cms(() => import("./pages/admin/CmsLogin"));
+const CmsForgotPassword = cms(() => import("./pages/admin/CmsForgotPassword"));
+const CmsPracticalNeeds = cms(() => import("./pages/admin/CmsPracticalNeeds"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -36,7 +40,13 @@ function AppContent() {
     return (
       <Suspense fallback={<p>Loading…</p>}>
         <Routes>
-          <Route path="/admin/practical-needs" element={<CmsPracticalNeeds />} />
+          <Route path="/admin" element={<Navigate to="/admin/practical-needs" replace />} />
+          <Route path="/admin/login" element={<CmsLogin />} />
+          <Route path="/admin/forgot-password" element={<CmsForgotPassword />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/admin/practical-needs" element={<CmsPracticalNeeds />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/admin/practical-needs" replace />} />
         </Routes>
       </Suspense>
     );

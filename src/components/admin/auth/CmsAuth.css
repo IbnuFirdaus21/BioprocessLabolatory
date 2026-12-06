@@ -1,0 +1,25 @@
+.cms-auth { display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; min-height: 100vh; font-family: var(--font-body); font-size: 14px; color: #1b3624; background: #fff; }
+.cms-auth-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px; background: #2d5239; color: #fff; text-align: center; }
+.cms-auth-side img { width: 136px; height: 136px; object-fit: contain; border-radius: 50%; background: #fff; margin-bottom: 12px; }
+.cms-auth-side h2 { margin: 0; font-family: var(--font-body); font-size: 28px; color: #fff; }
+.cms-auth-sub { margin: 0; font-size: 18px; font-weight: 600; }
+.cms-auth-text { margin: 24px 0 0; max-width: 300px; font-size: 13px; color: #dfe8e0; }
+.cms-auth-main { display: grid; place-items: center; padding: 32px 24px; }
+.cms-auth-form { width: min(380px, 100%); display: flex; flex-direction: column; gap: 14px; }
+.cms-auth-form h1 { margin: 0; font-family: var(--font-body); font-size: 26px; color: #1b3624; }
+.cms-auth-form p { margin: 0; }
+.cms-auth-form .cms-muted { line-height: 1.5; }
+.cms-auth-form .cms-button { width: 100%; }
+.cms-auth-form .cms-link { color: #2d5239; font-weight: 600; text-decoration: underline; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.cms-auth-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cms-auth-check { display: inline-flex; align-items: center; gap: 8px; }
+.cms-auth-demo { padding: 8px 12px; border-radius: 8px; background: #fff3d6; color: #6b4a00; font-size: 12px; }
+.cms-code { display: flex; gap: 8px; }
+.cms-code input { width: 44px; height: 48px; text-align: center; font: inherit; font-size: 18px; font-weight: 600; border: 1px solid #eadfc4; border-radius: 10px; color: #1b3624; }
+.cms-code input:focus { outline: 2px solid #2d5239; }
+@media (max-width: 800px) {
+  .cms-auth { grid-template-columns: 1fr; min-height: 0; }
+  .cms-auth-side { padding: 24px 16px; }
+  .cms-auth-side img { width: 80px; height: 80px; }
+  .cms-auth-text { display: none; }
+}
