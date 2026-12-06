@@ -1,0 +1,101 @@
+/* Gaya khusus halaman CMS: Material, AI, Scores, Page Editor, Log, Help, Settings */
+.cms a.cms-button { text-decoration: none; }
+.cms-link-button { border: 0; background: none; padding: 0; color: #2d5239; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+.cms-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.cms-list-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #fbf4e6; }
+.cms-list-row:hover { background: #f7ecd4; }
+.cms-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; }
+button.cms-list-main { cursor: pointer; }
+.cms-list-main strong { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cms-chevron { font-size: 22px; color: #2d5239; }
+.cms-thumb { width: 48px; height: 36px; object-fit: cover; border-radius: 6px; }
+.cms-list-row label.cms-button { cursor: pointer; }
+.cms-list-row label.cms-button:focus-within { outline: 2px solid #1b3624; outline-offset: 2px; }
+label.cms-button:focus-within { outline: 2px solid #1b3624; outline-offset: 2px; }
+
+/* AI */
+.cms-step-number { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #2d5239; color: #fff; font-weight: 600; flex-shrink: 0; }
+.cms-draft { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid #eadfc4; border-radius: 12px; background: #fbf4e6; animation: cms-fade 0.25s ease; }
+.cms-draft > * { max-width: 100%; }
+.cms-draft .cms-actions { align-self: flex-end; }
+.cms-quiz-draft { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.cms-quiz-item { background: #fff; border: 1px solid #eadfc4; border-radius: 10px; }
+.cms-quiz-toggle { width: 100%; display: flex; justify-content: space-between; padding: 12px 14px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.cms-quiz-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.cms-quiz-body ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cms-quiz-body li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #eadfc4; border-radius: 8px; }
+.cms-quiz-body li.is-answer { background: #f6e3c4; border-color: #1b3624; }
+.cms-key { margin-left: auto; font-size: 12px; font-weight: 600; }
+@keyframes cms-fade { from { opacity: 0; transform: translateY(6px); } }
+
+/* Scores */
+.cms-toolbar { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.cms-toolbar .cms-field { min-width: 160px; flex: 1 1 160px; }
+.cms-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cms-fillbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding: 14px 18px; border: 2px solid #2d5239; border-radius: 14px; background: #f6e3c4; animation: cms-fade 0.2s ease; }
+.cms-fillbar-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.cms-fillbar .cms-error { flex-basis: 100%; }
+.cms-score-table th, .cms-score-table td { white-space: nowrap; }
+.cms-score-table tbody th { text-align: left; font-weight: 600; }
+.cms-score-table tbody th .cms-muted { font-weight: 400; font-size: 12px; }
+.cms-score-table tr.is-selected { background: #f6e3c4; }
+.cms-score-table tbody tr { cursor: default; }
+.cms-preview-cell { display: inline-block; min-width: 40px; padding: 2px 8px; border: 1px dashed #1b3624; border-radius: 6px; text-align: center; font-weight: 600; }
+.cms-score-input { width: 76px; min-height: 32px; padding: 4px 8px; }
+
+/* Page Editor */
+.cms-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.cms-gallery li { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #fbf4e6; }
+.cms-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+
+/* Log */
+.cms-log-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cms-log-filters .cms-input { width: auto; min-width: 150px; }
+.cms-menu-pop { position: relative; }
+.cms-pop { position: absolute; z-index: 15; top: calc(100% + 6px); left: 0; min-width: 220px; display: flex; flex-direction: column; padding: 6px; background: #fff; border: 1px solid #eadfc4; border-radius: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15); }
+.cms-pop > button { padding: 9px 12px; border: 0; border-radius: 8px; background: none; font: inherit; color: #1b3624; text-align: left; cursor: pointer; }
+.cms-pop > button:hover { background: #fbf4e6; }
+.cms-pop > button.is-on { background: #e0efe3; font-weight: 600; }
+.cms-pop-custom { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.cms-pop-custom label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }
+.cms-mode { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #e0efe3; color: #2d5239; }
+.cms-mode-update, .cms-mode-logout { background: #fdf1d3; color: #8a6100; }
+.cms-mode-publish { background: #d8ecdc; color: #1b5a2f; }
+.cms-mode-create { background: #e4ecfc; color: #34559c; }
+.cms-mode-delete { background: #fdeaea; color: #b8473f; }
+.cms-log-table tbody tr:hover { background: transparent; }
+.cms-details { margin: 0; border: 1px solid #eadfc4; border-radius: 12px; padding: 4px 16px; }
+.cms-details div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; }
+.cms-details dt { color: #68756b; }
+.cms-details dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Help */
+.cms-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-items: start; }
+.cms-guide { gap: 6px; }
+.cms-guide h3 { margin: 0; font-size: 16px; }
+.cms-guide-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #e0efe3; }
+.cms-faq { gap: 0; padding: 0; overflow: hidden; }
+.cms-faq h2 { padding: 18px 24px; }
+.cms-faq-item { border-top: 1px solid #eadfc4; }
+.cms-faq-item button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 14px 24px; border: 0; background: none; font: inherit; font-weight: 600; color: #1b3624; text-align: left; cursor: pointer; }
+.cms-faq-item p { padding: 0 24px 14px; }
+.cms-help-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 24px; border-radius: 16px; background: #2d5239; color: #fff; }
+.cms .cms-help-cta h2, .cms .cms-help-cta p { color: #fff; }
+.cms-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Settings */
+.cms-avatar { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #2d5239; color: #fff; font-weight: 600; object-fit: cover; }
+.cms-pref { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #eadfc4; }
+.cms-pref > div { display: flex; flex-direction: column; }
+.cms-lang { padding: 10px 14px; border-radius: 10px; background: #fbf4e6; width: fit-content; }
+
+@media (max-width: 800px) {
+  .cms-list-row { flex-wrap: wrap; }
+  .cms-list-main { flex-basis: 100%; }
+  .cms-log-filters .cms-input { width: 100%; }
+  .cms-details div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cms-draft, .cms-fillbar { animation: none; }
+}

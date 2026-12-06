@@ -21,6 +21,13 @@ const RequireAuth = cms(() => import("./components/admin/RequireAuth"));
 const CmsLogin = cms(() => import("./pages/admin/CmsLogin"));
 const CmsForgotPassword = cms(() => import("./pages/admin/CmsForgotPassword"));
 const CmsPracticalNeeds = cms(() => import("./pages/admin/CmsPracticalNeeds"));
+const CmsMaterial = cms(() => import("./pages/admin/CmsMaterial"));
+const CmsAiAssistant = cms(() => import("./pages/admin/CmsAiAssistant"));
+const CmsScores = cms(() => import("./pages/admin/CmsScores"));
+const CmsPageEditor = cms(() => import("./pages/admin/CmsPageEditor"));
+const CmsLog = cms(() => import("./pages/admin/CmsLog"));
+const CmsHelp = cms(() => import("./pages/admin/CmsHelp"));
+const CmsSettings = cms(() => import("./pages/admin/CmsSettings"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -45,6 +52,13 @@ function AppContent() {
           <Route path="/admin/forgot-password" element={<CmsForgotPassword />} />
           <Route element={<RequireAuth />}>
             <Route path="/admin/practical-needs" element={<CmsPracticalNeeds />} />
+            <Route path="/admin/material" element={<CmsMaterial />} />
+            <Route path="/admin/ai-assistant" element={<CmsAiAssistant />} />
+            <Route path="/admin/scores" element={<CmsScores />} />
+            <Route path="/admin/page-editor" element={<CmsPageEditor />} />
+            <Route path="/admin/log" element={<CmsLog />} />
+            <Route path="/admin/help" element={<CmsHelp />} />
+            <Route path="/admin/settings" element={<CmsSettings />} />
           </Route>
           <Route path="*" element={<Navigate to="/admin/practical-needs" replace />} />
         </Routes>
