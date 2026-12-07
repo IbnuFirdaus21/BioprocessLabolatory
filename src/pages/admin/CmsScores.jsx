@@ -14,9 +14,8 @@ import "../../components/admin/CmsPages.css";
 
 function CmsScores() {
   const { materials } = useCmsMaterials();
-  const [roster, setRoster] = useState({ batches: [], students: [] });
+  const [roster, setRoster] = useState({ students: [] });
   const [materialId, setMaterialId] = useState("");
-  const [batchId, setBatchId] = useState("");
   const [query, setQuery] = useState("");
   const [scores, setScores] = useState([]);
   const [fill, setFill] = useState(true);
@@ -41,8 +40,8 @@ function CmsScores() {
   }, [reload]);
 
   const shown = useMemo(
-    () => roster.students.filter((s) => (!batchId || s.batchId === batchId) && matchName(s.name, query)),
-    [roster, batchId, query]
+    () => roster.students.filter((s) => matchName(s.name, query)),
+    [roster, query]
   );
   const chosen = roster.students.filter((s) => selected.has(s.id));
 
@@ -96,12 +95,6 @@ function CmsScores() {
         <Field id="score-material" label="Material">
           <select id="score-material" className="cms-input" value={material?.id ?? ""} onChange={(e) => { setMaterialId(e.target.value); setSelected(new Set()); }}>
             {materials?.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
-        </Field>
-        <Field id="score-batch" label="Batch">
-          <select id="score-batch" className="cms-input" value={batchId} onChange={(e) => setBatchId(e.target.value)}>
-            <option value="">All batches</option>
-            {roster.batches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
           </select>
         </Field>
         <Field id="score-search" label="Search">

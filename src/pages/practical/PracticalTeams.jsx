@@ -8,7 +8,7 @@ import { usePracticalNeed } from "../../hooks/usePracticalNeed";
 const LEGACY_FOLDER_URL = "https://drive.google.com/drive/folders/1UnDNmwSa5_DTrNJletuIkxcraOje5uPL?usp=drive_link";
 
 function PracticalTeams() {
-  const { items, failed, selected, setSelectedId } = usePracticalNeed("teams");
+  const { items, failed, selected } = usePracticalNeed("teams");
 
   return (
     <section className="practical">
@@ -16,7 +16,7 @@ function PracticalTeams() {
         <Reveal>
           <PracticalHeader
             title="Practical Schedules"
-            description="The practical teams for your batch. The PDF opens directly on this page."
+            description="The practical teams. The PDF opens directly on this page."
           />
         </Reveal>
         <Reveal delay={100}>
@@ -27,9 +27,7 @@ function PracticalTeams() {
             items={items}
             failed={failed}
             selected={selected}
-            onSelect={setSelectedId}
             legacyFolderUrl={LEGACY_FOLDER_URL}
-            showBatchSelector
           />
         </Reveal>
       </div>

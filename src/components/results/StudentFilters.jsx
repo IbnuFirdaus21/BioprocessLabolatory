@@ -4,11 +4,6 @@ import FilterSelect from "./FilterSelect";
 function StudentFilters({ filter, children }) {
   return (
     <div className="results-filters">
-      <FilterSelect label="Batch" value={filter.batchId} onChange={filter.setBatchId}>
-        {filter.batches.map((batch) => (
-          <option key={batch.id} value={batch.id}>{batch.name}</option>
-        ))}
-      </FilterSelect>
       <FilterSelect label="Day" value={filter.day} onChange={filter.setDay}>
         <option value="">All days</option>
         {filter.days.map((day) => (

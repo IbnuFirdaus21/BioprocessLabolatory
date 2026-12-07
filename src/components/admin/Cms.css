@@ -28,7 +28,7 @@
 .cms-tab { padding: 7px 16px; border: 1px solid #eadfc4; border-radius: 99px; background: #fff; color: #1b3624; font: inherit; }
 .cms-tab[aria-pressed="true"] { background: #2d5239; border-color: #2d5239; color: #fff; font-weight: 600; }
 
-.cms-filters { display: grid; grid-template-columns: minmax(0, 1fr) 190px 170px; gap: 12px; }
+.cms-filters { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; }
 .cms-input { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid #eadfc4; border-radius: 10px; background: #fff; color: #1b3624; font: inherit; }
 .cms-input:disabled { background: #f5f3ee; color: #68756b; }
 

@@ -10,9 +10,9 @@ let nextId = 1;
 const now = () => new Date().toISOString();
 const log = (item, action) => [{ action, at: now() }, ...item.history];
 
-const sameSlot = (a, b) => a.category === b.category && a.batch === b.batch;
+const sameSlot = (a, b) => a.category === b.category;
 
-// Hanya boleh ada satu item terbit per kategori+batch, yang lama dikembalikan ke draft
+// Hanya boleh ada satu item terbit per kategori, yang lama dikembalikan ke draft
 function demoteOthers(published) {
   items = items.map((item) =>
     item.id !== published.id && item.status === "published" && sameSlot(item, published)
@@ -24,8 +24,7 @@ function demoteOthers(published) {
 // Untuk praktikan: hanya yang terbit
 export async function daftarPracticalNeed(category) {
   return items
-    .filter((item) => item.category === category && item.status === "published")
-    .sort((a, b) => (a.batch ?? 0) - (b.batch ?? 0));
+    .filter((item) => item.category === category && item.status === "published");
 }
 
 // Untuk admin: semua, termasuk draft

@@ -25,7 +25,7 @@ function Points() {
 
   const groupTotals = [...new Set(students.map(groupName))].map((label) => ({
     label,
-    total: hitungTotalPoinKelompok(violations, filter.inBatch.filter((s) => groupName(s) === label)),
+    total: hitungTotalPoinKelompok(violations, filter.everyone.filter((s) => groupName(s) === label)),
   }));
 
   return (

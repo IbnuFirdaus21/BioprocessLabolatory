@@ -1,4 +1,4 @@
-import { batches, batchLabel, practicalCategories } from "../../data/practicalCategories";
+import { practicalCategories } from "../../data/practicalCategories";
 
 function FileFilters({ filters, onChange }) {
   const set = (key) => (value) => onChange({ ...filters, [key]: value });
@@ -29,12 +29,6 @@ function FileFilters({ filters, onChange }) {
           value={filters.query}
           onChange={(e) => set("query")(e.target.value)}
         />
-        <select className="cms-input" aria-label="Batch" value={filters.batch} onChange={(e) => set("batch")(e.target.value)}>
-          <option value="">All batches</option>
-          {batches.map((b) => (
-            <option key={b} value={b}>{batchLabel(b)}</option>
-          ))}
-        </select>
         <select className="cms-input" aria-label="Status" value={filters.status} onChange={(e) => set("status")(e.target.value)}>
           <option value="">All status</option>
           <option value="published">Published</option>

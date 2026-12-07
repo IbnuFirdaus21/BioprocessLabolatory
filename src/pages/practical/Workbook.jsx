@@ -7,7 +7,7 @@ import { usePracticalNeed } from "../../hooks/usePracticalNeed";
 const LEGACY_FOLDER_URL = "https://drive.google.com/drive/folders/16C9j7YNM0x4o7MjDEDBnGmjAsc5Zss2c?usp=drive_link";
 
 function Workbook() {
-  const { items, failed, selected, setSelectedId } = usePracticalNeed("workbook");
+  const { items, failed, selected } = usePracticalNeed("workbook");
 
   return (
     <section className="practical">
@@ -23,7 +23,6 @@ function Workbook() {
             items={items}
             failed={failed}
             selected={selected}
-            onSelect={setSelectedId}
             legacyFolderUrl={LEGACY_FOLDER_URL}
           />
         </Reveal>

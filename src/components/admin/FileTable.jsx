@@ -1,5 +1,5 @@
 import StatusBadge from "./StatusBadge";
-import { batchLabel, findCategory } from "../../data/practicalCategories";
+import { findCategory } from "../../data/practicalCategories";
 import { itemInfo, itemName } from "../../utils/describeItem";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" });
@@ -10,7 +10,7 @@ function FileTable({ items, onSelect }) {
       <table className="cms-table">
         <thead>
           <tr>
-            {["File", "Category", "Batch", "Status", "Updated"].map((label) => (
+            {["File", "Category", "Status", "Updated"].map((label) => (
               <th key={label} scope="col">{label}</th>
             ))}
           </tr>
@@ -30,7 +30,6 @@ function FileTable({ items, onSelect }) {
                   </button>
                 </td>
                 <td>{findCategory(item.category).label}</td>
-                <td>{batchLabel(item.batch)}</td>
                 <td><StatusBadge status={item.status} /></td>
                 <td className="cms-date">{item.updatedAt ? dateFormat.format(new Date(item.updatedAt)) : "–"}</td>
               </tr>

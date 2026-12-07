@@ -10,7 +10,7 @@ import { matchName } from "../../utils/matchName";
 
 function CmsPracticalNeeds() {
   const { items, reload } = useCmsPracticalNeed();
-  const [filters, setFilters] = useState({ category: "", query: "", batch: "", status: "" });
+  const [filters, setFilters] = useState({ category: "", query: "", status: "" });
   const [selectedId, setSelectedId] = useState(null);
   const [uploading, setUploading] = useState(false);
   const selected = items.find((item) => item.id === selectedId);
@@ -18,8 +18,6 @@ function CmsPracticalNeeds() {
   const shown = items.filter(
     (item) =>
       (!filters.category || item.category === filters.category) &&
-      // Item tanpa batch berlaku untuk semua batch
-      (!filters.batch || item.batch === null || item.batch === Number(filters.batch)) &&
       (!filters.status || item.status === filters.status) &&
       matchName(itemName(item), filters.query)
   );

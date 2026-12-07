@@ -2,21 +2,16 @@
 // repo ini publik dan riwayat git tidak ikut terhapus.
 // Dibungkus fungsi agar tidak ikut masuk ke build produksi.
 export function getResultSamples() {
-  const batches = [
-    { id: "batch-2", name: "Batch 2 (sample)" },
-    { id: "batch-1", name: "Batch 1 (sample)" },
-  ];
-
   // photoUrl kosong = tampil siluet. Nanti diisi URL pasfoto dari CMS.
-  const student = (id, letter, batchId, day, groupNumber) => ({
-    id, name: `Sample Student ${letter}`, nim: `000000${id}`, photoUrl: "", batchId, day, groupNumber,
+  const student = (id, letter, day, groupNumber) => ({
+    id, name: `Sample Student ${letter}`, nim: `000000${id}`, photoUrl: "", day, groupNumber,
   });
   const students = [
-    student("01", "A", "batch-2", "Monday", 1),
-    student("02", "B", "batch-2", "Monday", 1),
-    student("03", "C", "batch-2", "Monday", 2),
-    student("04", "D", "batch-2", "Tuesday", 1),
-    student("05", "E", "batch-1", "Monday", 1),
+    student("01", "A", "Monday", 1),
+    student("02", "B", "Monday", 1),
+    student("03", "C", "Monday", 2),
+    student("04", "D", "Tuesday", 1),
+    student("05", "E", "Monday", 1),
   ];
 
   const on = (value, date) => ({ value, date });
@@ -48,5 +43,5 @@ export function getResultSamples() {
     point("v6", "05", "Registration", null, "2026-09-01", 5, "Late to registration"),
   ];
 
-  return { batches, students, scores, violationPoints };
+  return { students, scores, violationPoints };
 }

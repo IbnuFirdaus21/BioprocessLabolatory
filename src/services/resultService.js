@@ -6,11 +6,10 @@ import { getResultSamples } from "../data/resultSamples";
 const showSamples = import.meta.env.DEV || import.meta.env.VITE_SHOW_SAMPLES === "true";
 const db = showSamples
   ? getResultSamples()
-  : { batches: [], students: [], scores: [], violationPoints: [] };
+  : { students: [], scores: [], violationPoints: [] };
 
-// batches diurutkan dari yang terbaru
 export async function daftarPraktikan() {
-  return { batches: db.batches, students: db.students };
+  return { students: db.students };
 }
 
 export async function daftarNilai(materialId) {

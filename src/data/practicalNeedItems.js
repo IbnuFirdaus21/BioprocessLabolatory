@@ -1,13 +1,12 @@
 // DATA AWAL SEMENTARA, penggantinya nanti adalah respons API.
 // Nama field belum final karena kontrak API belum diputuskan.
 //
-// Cara mengisi: taruh PDF di public/practical/, lalu isi fileUrl, contoh "/practical/schedule-batch-1.pdf".
+// Cara mengisi: taruh PDF di public/practical/, lalu isi fileUrl, contoh "/practical/schedule.pdf".
 // Selama fileUrl kosong, halaman praktikan menampilkan tombol ke folder Drive lama.
 import { buildTitle } from "./practicalCategories";
 import { safetyInduction } from "./safetyInduction";
 
 const base = {
-  batch: null,
   description: "",
   fileName: "",
   fileUrl: "",
@@ -18,22 +17,19 @@ const base = {
   history: [],
 };
 
-const documentItem = (category, batch, fileName) => ({
+const documentItem = (category, fileName) => ({
   ...base,
-  id: batch ? `${category}-batch-${batch}` : category,
+  id: category,
   category,
-  batch,
-  title: buildTitle(category, batch),
+  title: buildTitle(category),
   fileName,
 });
 
 export const practicalNeedItems = [
-  documentItem("schedules", 1, "schedule-batch-1.pdf"),
-  documentItem("schedules", 2, "schedule-batch-2.pdf"),
-  documentItem("teams", 1, "teams-batch-1.pdf"),
-  documentItem("teams", 2, "teams-batch-2.pdf"),
-  documentItem("guidebook", null, "guidebook.pdf"),
-  documentItem("workbook", null, "workbook.pdf"),
+  documentItem("schedules", "schedule.pdf"),
+  documentItem("teams", "teams.pdf"),
+  documentItem("guidebook", "guidebook.pdf"),
+  documentItem("workbook", "workbook.pdf"),
   {
     ...base,
     id: "safety-induction",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Drawer from "./Drawer";
-import { batches, batchLabel, buildTitle, findCategory, practicalCategories } from "../../data/practicalCategories";
+import { buildTitle, findCategory, practicalCategories } from "../../data/practicalCategories";
 import { safetyInduction } from "../../data/safetyInduction";
 import { buatPracticalNeed } from "../../services/practicalNeedService";
 import { itemName } from "../../utils/describeItem";
@@ -8,7 +8,6 @@ import { validatePdf, validateYouTube } from "../../utils/validateUpload";
 
 function UploadDrawer({ items, onChanged, onClose }) {
   const [categoryId, setCategoryId] = useState("");
-  const [batch, setBatch] = useState("");
   const [file, setFile] = useState(null);
   const [link, setLink] = useState("");
   const [status, setStatus] = useState("draft");
@@ -17,16 +16,14 @@ function UploadDrawer({ items, onChanged, onClose }) {
   const [saving, setSaving] = useState(false);
 
   const category = findCategory(categoryId);
-  const slotBatch = category?.hasBatch ? Number(batch) || null : null;
   const replaced =
     status === "published" &&
-    items.find((i) => i.status === "published" && i.category === categoryId && i.batch === slotBatch);
+    items.find((i) => i.status === "published" && i.category === categoryId);
 
   async function submit() {
     setSaving(true);
     const found = {};
     if (!category) found.category = "Select a category.";
-    if (category?.hasBatch && !batch) found.batch = "Select a batch.";
     const fileProblem = category?.isVideo ? validateYouTube(link) : await validatePdf(file);
     if (fileProblem) found.file = fileProblem;
     setErrors(found);
@@ -38,10 +35,9 @@ function UploadDrawer({ items, onChanged, onClose }) {
 
     await buatPracticalNeed({
       category: categoryId,
-      batch: slotBatch,
       status,
       description: description.trim() || (category.isVideo ? safetyInduction.description : ""),
-      title: category.isVideo ? safetyInduction.title : buildTitle(categoryId, slotBatch),
+      title: category.isVideo ? safetyInduction.title : buildTitle(categoryId),
       ...(category.isVideo
         ? { videoUrl: link.trim() }
         : { fileName: file.name, fileUrl: URL.createObjectURL(file), size: file.size }),
@@ -67,33 +63,15 @@ function UploadDrawer({ items, onChanged, onClose }) {
         </>
       }
     >
-      <div className="cms-grid">
-        <div>
-          <label className="cms-label" htmlFor="up-category">Category *</label>
-          <select id="up-category" className="cms-input" value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setErrors({}); }}>
-            <option value="">Select category</option>
-            {practicalCategories.map((c) => (
-              <option key={c.id} value={c.id}>{c.label}</option>
-            ))}
-          </select>
-          {error("category")}
-        </div>
-        <div>
-          <label className="cms-label" htmlFor="up-batch">Batch *</label>
-          {category && !category.hasBatch ? (
-            <select id="up-batch" className="cms-input" disabled>
-              <option>All batches</option>
-            </select>
-          ) : (
-            <select id="up-batch" className="cms-input" value={batch} onChange={(e) => setBatch(e.target.value)}>
-              <option value="">Select batch</option>
-              {batches.map((b) => (
-                <option key={b} value={b}>{batchLabel(b)}</option>
-              ))}
-            </select>
-          )}
-          {error("batch")}
-        </div>
+      <div>
+        <label className="cms-label" htmlFor="up-category">Category *</label>
+        <select id="up-category" className="cms-input" value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setErrors({}); }}>
+          <option value="">Select category</option>
+          {practicalCategories.map((c) => (
+            <option key={c.id} value={c.id}>{c.label}</option>
+          ))}
+        </select>
+        {error("category")}
       </div>
 
       <div>

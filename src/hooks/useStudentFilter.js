@@ -1,22 +1,19 @@
-// Filter Batch, Hari, Kelompok, dan pencarian nama. Dipakai Scores dan Points.
+// Filter Hari, Kelompok, dan pencarian nama. Dipakai Scores dan Points.
 import { useState } from "react";
 import { matchName } from "../utils/matchName";
 
 const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 export function useStudentFilter(data) {
-  const [batchChoice, setBatchId] = useState("");
   const [day, setDayValue] = useState("");
   const [group, setGroup] = useState("");
   const [query, setQuery] = useState("");
 
-  const batches = data?.batches ?? [];
-  // Satu batch selalu terpilih karena nama kelompok berulang di tiap batch
-  const batchId = batchChoice || batches[0]?.id || "";
-  const inBatch = (data?.students ?? []).filter((s) => s.batchId === batchId);
-  const inDay = inBatch.filter((s) => !day || s.day === day);
+  // Sistem hanya menyimpan praktikan batch yang sedang berjalan
+  const everyone = data?.students ?? [];
+  const inDay = everyone.filter((s) => !day || s.day === day);
 
-  const days = DAY_ORDER.filter((d) => inBatch.some((s) => s.day === d));
+  const days = DAY_ORDER.filter((d) => everyone.some((s) => s.day === d));
   const groups = [...new Set(inDay.map((s) => s.groupNumber))].sort((a, b) => a - b);
 
   const students = inDay
@@ -30,13 +27,8 @@ export function useStudentFilter(data) {
     );
 
   return {
-    batches, days, groups, students, inBatch,
-    batchId, day, group, query,
-    setBatchId(value) {
-      setBatchId(value);
-      setDayValue("");
-      setGroup("");
-    },
+    days, groups, students, everyone,
+    day, group, query,
     setDay(value) {
       setDayValue(value);
       setGroup("");

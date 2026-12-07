@@ -19,7 +19,7 @@ export function getCmsSamples() {
   const logs = [
     { id: "l1", at: daysAgo(0, 8, 41), assistant: "Sample Assistant A", mode: "login", description: "Signed in to the CMS (Chrome, macOS)", detail: null },
     { id: "l2", at: daysAgo(0, 8, 44), assistant: "Sample Assistant A", mode: "update", description: 'Edited material "Alcohol" (video link)', detail: { target: "Material › Alcohol", field: "Video link", before: "https://www.youtube.com/watch?v=old0000", after: "https://www.youtube.com/watch?v=new0000", openPath: "/admin/material" } },
-    { id: "l3", at: daysAgo(1, 10, 52), assistant: "Sample Assistant A", mode: "publish", description: "Published file Batch1_Schedule.pdf", detail: { target: "Practical Needs › Schedules", field: "Status", before: "Draft", after: "Published", openPath: "/admin/practical-needs" } },
+    { id: "l3", at: daysAgo(1, 10, 52), assistant: "Sample Assistant A", mode: "publish", description: "Published file Schedule.pdf", detail: { target: "Practical Needs › Schedules", field: "Status", before: "Draft", after: "Published", openPath: "/admin/practical-needs" } },
     { id: "l4", at: daysAgo(1, 19, 15), assistant: "Sample Assistant B", mode: "create", description: 'Added announcement "Lab safety reminder"', detail: { target: "Page Editor › Announcement", field: "Announcement", before: "-", after: "Lab safety reminder", openPath: "/admin/page-editor" } },
     { id: "l5", at: daysAgo(2, 19, 2), assistant: "Sample Assistant B", mode: "login", description: "Signed in to the CMS (Safari, macOS)", detail: null },
     { id: "l6", at: daysAgo(3, 16, 30), assistant: "Sample Assistant A", mode: "delete", description: "Deleted file Workbook_old.pdf", detail: { target: "Practical Needs › Workbook", field: "File", before: "Workbook_old.pdf", after: "-", openPath: "/admin/practical-needs" } },
@@ -31,10 +31,10 @@ export function getCmsSamples() {
 
   const notifications = [
     { id: "n1", title: "New message from a student", body: "Sample Student A asked about the fermentation time for Tempeh.", at: minutesAgo(12), read: false },
-    { id: "n2", title: "File published: Batch1_Schedule.pdf", body: "Published by Sample Assistant B in Practical Needs › Schedules.", at: minutesAgo(120), read: false },
+    { id: "n2", title: "File published: Schedule.pdf", body: "Published by Sample Assistant B in Practical Needs › Schedules.", at: minutesAgo(120), read: false },
     { id: "n3", title: "New sign-in to your CMS account", body: "Chrome, macOS, Semarang.", at: minutesAgo(60 * 24), read: false },
     { id: "n4", title: "Weekly summary", body: "14 updates, 3 published files and 5 student messages.", at: minutesAgo(60 * 24 * 3), read: true },
-    { id: "n5", title: "File unpublished: Workbook_Batch2.pdf", body: "Set back to Draft in Practical Needs › Workbook.", at: minutesAgo(60 * 24 * 4), read: true },
+    { id: "n5", title: "File unpublished: Workbook.pdf", body: "Set back to Draft in Practical Needs › Workbook.", at: minutesAgo(60 * 24 * 4), read: true },
   ];
 
   const announcements = [

@@ -1,11 +1,10 @@
-// Mengambil daftar dokumen satu kategori dan menyimpan batch yang sedang dipilih.
+// Mengambil dokumen yang terbit untuk satu kategori. Hanya ada satu per kategori.
 import { useEffect, useState } from "react";
 import { daftarPracticalNeed } from "../services/practicalNeedService";
 
 export function usePracticalNeed(category) {
   const [items, setItems] = useState(null);
   const [failed, setFailed] = useState(false);
-  const [selectedId, setSelectedId] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -17,7 +16,5 @@ export function usePracticalNeed(category) {
     };
   }, [category]);
 
-  const selected = items?.find((item) => item.id === selectedId) ?? items?.[0];
-
-  return { items, failed, selected, setSelectedId };
+  return { items, failed, selected: items?.[0] };
 }

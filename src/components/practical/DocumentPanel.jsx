@@ -1,22 +1,17 @@
-// Pemilih batch (opsional) + isi dokumen (PDF viewer, atau tombol folder lama kalau file belum ada).
+// Isi dokumen: PDF viewer, atau tombol folder lama kalau file belum ada.
 import { lazy, Suspense } from "react";
-import BatchSelector from "./BatchSelector";
 import "./Practical.css";
 
 // Library PDF cukup besar, jadi baru diunduh saat benar-benar dipakai
 const PdfViewer = lazy(() => import("./PdfViewer"));
 
-function DocumentPanel({ items, failed, selected, onSelect, legacyFolderUrl, showBatchSelector = false }) {
+function DocumentPanel({ items, failed, selected, legacyFolderUrl }) {
   if (failed) return <p className="practical-description">Could not load the documents.</p>;
   if (!items) return <p className="practical-description">Loading…</p>;
   if (!selected) return <p className="practical-description">No documents yet.</p>;
 
   return (
     <>
-      {showBatchSelector && (
-        <BatchSelector items={items} selectedId={selected.id} onSelect={onSelect} />
-      )}
-
       {selected.fileUrl ? (
         <Suspense fallback={<p className="practical-description">Loading viewer…</p>}>
           <PdfViewer key={selected.id} fileUrl={selected.fileUrl} fileName={selected.fileName} />

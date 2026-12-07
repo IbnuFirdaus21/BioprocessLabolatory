@@ -69,7 +69,7 @@ function PeopleTab({ page, onChanged }) {
           <p className="cms-muted">Public side: shown in the photo gallery on the practicum page.</p>
         </div>
         <Field id="gallery-new-caption" label="Caption (optional)">
-          <input id="gallery-new-caption" className="cms-input" placeholder="e.g. Fermentation tank, Batch 1" value={caption} onChange={(e) => setCaption(e.target.value)} />
+          <input id="gallery-new-caption" className="cms-input" placeholder="e.g. Fermentation tank" value={caption} onChange={(e) => setCaption(e.target.value)} />
         </Field>
         <PhotoPicker label="Photos" multiple files={files} onPick={pick} error={error} />
         <div className="cms-actions">

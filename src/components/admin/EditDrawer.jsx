@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Drawer from "./Drawer";
 import PdfPanel from "./PdfPanel";
 import VideoPanel from "./VideoPanel";
-import { batchLabel, findCategory } from "../../data/practicalCategories";
+import { findCategory } from "../../data/practicalCategories";
 import { hapusPracticalNeed, ubahPracticalNeed } from "../../services/practicalNeedService";
 import { itemName } from "../../utils/describeItem";
 import { validatePdf, validateYouTube } from "../../utils/validateUpload";
@@ -16,10 +16,10 @@ function EditDrawer({ item, items, onChanged, onClose }) {
   const [error, setError] = useState("");
   const fileInput = useRef(null);
   const category = findCategory(item.category);
-  // Item lain yang sedang terbit di kategori dan batch yang sama
+  // Item lain yang sedang terbit di kategori yang sama
   const live =
     item.status === "draft" &&
-    items.find((i) => i.status === "published" && i.category === item.category && i.batch === item.batch);
+    items.find((i) => i.status === "published" && i.category === item.category);
 
   async function change(changes, action) {
     await ubahPracticalNeed(item.id, changes, action);
@@ -79,7 +79,7 @@ function EditDrawer({ item, items, onChanged, onClose }) {
   return (
     <Drawer
       title={itemName(item)}
-      subtitle={`${category.label} · ${batchLabel(item.batch)}`}
+      subtitle={category.label}
       onClose={onClose}
       footer={footer}
     >
