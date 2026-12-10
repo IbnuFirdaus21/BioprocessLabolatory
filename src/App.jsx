@@ -70,7 +70,7 @@ function AppContent() {
     <>
       <ScrollToTop />
       <Navbar />
-      <main>
+      <main>  
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/material" element={<Material />} />

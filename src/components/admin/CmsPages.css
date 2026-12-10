@@ -14,19 +14,13 @@ button.cms-list-main { cursor: pointer; }
 .cms-list-row label.cms-button:focus-within { outline: 2px solid #1b3624; outline-offset: 2px; }
 label.cms-button:focus-within { outline: 2px solid #1b3624; outline-offset: 2px; }
 
-/* AI */
-.cms-step-number { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #2d5239; color: #fff; font-weight: 600; flex-shrink: 0; }
-.cms-draft { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid #eadfc4; border-radius: 12px; background: #fbf4e6; animation: cms-fade 0.25s ease; }
-.cms-draft > * { max-width: 100%; }
-.cms-draft .cms-actions { align-self: flex-end; }
-.cms-quiz-draft { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; }
-.cms-quiz-item { background: #fff; border: 1px solid #eadfc4; border-radius: 10px; }
-.cms-quiz-toggle { width: 100%; display: flex; justify-content: space-between; padding: 12px 14px; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.cms-quiz-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
-.cms-quiz-body ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.cms-quiz-body li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #eadfc4; border-radius: 8px; }
-.cms-quiz-body li.is-answer { background: #f6e3c4; border-color: #1b3624; }
-.cms-key { margin-left: auto; font-size: 12px; font-weight: 600; }
+/* AI Learning Assistant */
+.cms-quiz-editor { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.cms-question { width: 100%; min-width: 0; margin: 0; }
+.cms-question legend { padding: 0 6px; font-weight: 600; }
+.cms-option { display: flex; align-items: center; gap: 8px; }
+.cms-option .cms-input { flex: 1; min-width: 0; }
+.cms-row .cms-spacer { flex: 1; }
 @keyframes cms-fade { from { opacity: 0; transform: translateY(6px); } }
 
 /* Scores */
@@ -97,5 +91,5 @@ label.cms-button:focus-within { outline: 2px solid #1b3624; outline-offset: 2px;
   .cms-details div { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cms-draft, .cms-fillbar { animation: none; }
+  .cms-fillbar { animation: none; }
 }

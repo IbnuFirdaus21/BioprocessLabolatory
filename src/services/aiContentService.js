@@ -1,47 +1,76 @@
-// Ringkasan dan soal latihan AI. Dibuat admin di CMS lalu diterbitkan ke praktikan (FR-12, FR-13).
-// SEMENTARA: isi hanya TIRUAN agar alur draft → terbit bisa dicoba. Pemanggilan AI sungguhan
-// (OpenRouter) HARUS lewat backend: kunci API tidak boleh ada di kode front end.
+// Ringkasan dan soal latihan AI. Dibuat admin di CMS, diperiksa/diedit, lalu diterbitkan ke praktikan (FR-12, FR-13).
+// SEMENTARA: isi hanya TIRUAN agar alur buat → edit → terbit bisa dicoba, dan hidup di memori browser.
+// Pemanggilan AI sungguhan (OpenRouter) HARUS lewat backend: kunci API tidak boleh ada di kode front end.
+import { materialItems } from "../data/materialItems";
 import { catatLog } from "./logService";
 
+const showSamples = import.meta.env.DEV || import.meta.env.VITE_SHOW_SAMPLES === "true";
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-let content = {};
+const now = () => new Date().toISOString();
 
-const empty = { summary: null, quiz: null };
+const mockSummary = (material) => `[MOCK] ${material.name}: ${material.description}`;
 
-export async function ambilKontenAi(materialId) {
-  return content[materialId] ?? empty;
-}
-
-function save(materialId, part, value) {
-  content = { ...content, [materialId]: { ...empty, ...content[materialId], [part]: value } };
-}
-
-export async function buatRingkasan(material) {
-  await wait(900);
-  save(material.id, "summary", {
-    status: "draft",
-    text: `[MOCK] ${material.name}: ${material.description}`,
-  });
-}
-
-export async function terbitkanRingkasan(material) {
-  save(material.id, "summary", { ...content[material.id].summary, status: "published" });
-  catatLog({ mode: "publish", description: `Published AI summary for "${material.name}"` });
-}
-
-export async function buatSoal(material) {
-  await wait(900);
-  const make = (n) => ({
-    id: `q${n}`,
-    question: `[MOCK] Question ${n} about ${material.name}?`,
+const mockQuestions = (material, count) =>
+  Array.from({ length: count }, (_, i) => ({
+    id: `q${i + 1}`,
+    question: `[MOCK] Question ${i + 1} about ${material.name}?`,
     options: ["A", "B", "C", "D"].map((id) => ({ id, text: `Option ${id}` })),
-    answerId: "ABCD"[n % 4],
+    answerId: "ABCD"[(i + 1) % 4],
     explanation: "Mock explanation. The real one is written by the AI and reviewed by the admin.",
-  });
-  save(material.id, "quiz", { status: "draft", questions: [make(1), make(2), make(3)] });
+  }));
+
+function build(material, type, count, status = "draft") {
+  return {
+    id: `${type}-${material.id}`,
+    type,
+    materialId: material.id,
+    materialName: material.name,
+    status,
+    updatedAt: now(),
+    ...(type === "summary" ? { text: mockSummary(material) } : { questions: mockQuestions(material, count) }),
+  };
 }
 
-export async function terbitkanSoal(material) {
-  save(material.id, "quiz", { ...content[material.id].quiz, status: "published" });
-  catatLog({ mode: "publish", description: `Published practice quiz for "${material.name}"` });
+function seed() {
+  const [first, second] = materialItems;
+  return [
+    build(first, "summary", 0, "published"),
+    build(first, "quiz", 5, "draft"),
+    build(second, "summary", 0, "draft"),
+  ];
+}
+
+let items = showSamples ? seed() : [];
+
+export async function daftarKontenAi() {
+  return [...items].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+export async function buatKontenAi({ material, type, count }) {
+  await wait(900);
+  const created = build(material, type, count);
+  items = [created, ...items.filter((item) => item.id !== created.id)];
+  catatLog({
+    mode: "create",
+    description: `Generated ${type === "summary" ? "summary" : `${count}-question quiz`} for "${material.name}"`,
+  });
+  return created;
+}
+
+export async function ubahKontenAi(id, changes) {
+  const current = items.find((item) => item.id === id);
+  const updated = { ...current, ...changes, updatedAt: now() };
+  items = items.map((item) => (item.id === id ? updated : item));
+  const published = changes.status === "published" && current.status !== "published";
+  catatLog({
+    mode: published ? "publish" : "update",
+    description: `${published ? "Published" : "Edited"} AI ${current.type === "summary" ? "summary" : "quiz"} for "${current.materialName}"`,
+  });
+  return updated;
+}
+
+export async function hapusKontenAi(id) {
+  const current = items.find((item) => item.id === id);
+  items = items.filter((item) => item.id !== id);
+  catatLog({ mode: "delete", description: `Deleted AI ${current.type} for "${current.materialName}"` });
 }

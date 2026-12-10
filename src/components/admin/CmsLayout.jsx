@@ -39,28 +39,32 @@ function CmsLayout({ children }) {
     <div className="cms">
       <meta name="robots" content="noindex" />
 
-      <header className="cms-top">
-        <img src={logo} alt="" />
-        <span className="cms-brand">Bioprocess Laboratory</span>
-        <span className="cms-tag">CMS Admin</span>
-        <NotificationBell />
-      </header>
-
-      <p className="cms-warning" role="note">
-        Prototype: demo sign-in only (not secure), and changes are lost when the page is reloaded.
-      </p>
-
       <div className="cms-body">
-        <nav className="cms-menu" aria-label="CMS menu">
-          <p className="cms-menu-label">{t("menu")}</p>
-          {MENU.map(link)}
-          <div className="cms-menu-bottom">
-            {MENU_BOTTOM.map(link)}
-            <button type="button" className="cms-menu-item cms-menu-button" onClick={logout}>
-              {t("logout")}
-            </button>
+        <aside className="cms-side">
+          <div className="cms-brand-row">
+            <img src={logo} alt="" />
+            <div className="cms-brand-text">
+              <span className="cms-brand">Bioprocess Laboratory</span>
+              <span className="cms-tag">CMS Admin</span>
+            </div>
+            <NotificationBell />
           </div>
-        </nav>
+
+          <nav className="cms-menu" aria-label="CMS menu">
+            <p className="cms-menu-label">{t("menu")}</p>
+            {MENU.map(link)}
+            <div className="cms-menu-bottom">
+              {MENU_BOTTOM.map(link)}
+              <button type="button" className="cms-menu-item cms-menu-button" onClick={logout}>
+                {t("logout")}
+              </button>
+            </div>
+          </nav>
+
+          <p className="cms-warning" role="note">
+            Prototype: demo sign-in only (not secure). Changes are lost on reload.
+          </p>
+        </aside>
         <div className="cms-content">{children}</div>
       </div>
     </div>

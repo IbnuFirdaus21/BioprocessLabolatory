@@ -1,88 +1,65 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import CmsLayout from "../../components/admin/CmsLayout";
-import Field from "../../components/admin/Field";
-import AiStep from "../../components/admin/ai/AiStep";
-import QuizDraft from "../../components/admin/ai/QuizDraft";
+import AiItemTable from "../../components/admin/ai/AiItemTable";
+import AiEditDrawer from "../../components/admin/ai/AiEditDrawer";
+import GenerateDrawer from "../../components/admin/ai/GenerateDrawer";
+import { AI_TYPES } from "../../data/aiQuizOptions";
+import { useCmsAiItems } from "../../hooks/useCmsAiItems";
 import { useCmsMaterials } from "../../hooks/useCmsMaterials";
-import {
-  ambilKontenAi, buatRingkasan, buatSoal, terbitkanRingkasan, terbitkanSoal,
-} from "../../services/aiContentService";
+import { matchName } from "../../utils/matchName";
 import "../../components/admin/CmsPages.css";
 
 function CmsAiAssistant() {
+  const { items, reload } = useCmsAiItems();
   const { materials } = useCmsMaterials();
-  const [materialId, setMaterialId] = useState("");
-  const [content, setContent] = useState({ summary: null, quiz: null });
-  const [busy, setBusy] = useState("");
+  const [type, setType] = useState("");
+  const [query, setQuery] = useState("");
+  const [generating, setGenerating] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
-  const material = materials?.find((m) => m.id === (materialId || materials[0]?.id));
-
-  const reload = useCallback(() => {
-    if (material) ambilKontenAi(material.id).then(setContent);
-  }, [material]);
-
-  useEffect(() => {
-    reload();
-  }, [reload]);
-
-  async function run(name, action) {
-    setBusy(name);
-    await action(material);
-    await reload();
-    setBusy("");
-  }
+  const shown = items?.filter((i) => (!type || i.type === type) && matchName(i.materialName, query));
+  const editing = items?.find((i) => i.id === editingId);
 
   return (
     <CmsLayout>
-      <div>
-        <h1>AI Learning Assistant</h1>
-        <p className="cms-muted">Generate the AI summary and practice quiz for a material, review the draft, then publish it.</p>
+      <div className="cms-heading">
+        <div>
+          <h1>AI Learning Assistant</h1>
+          <p className="cms-muted">Summaries and practice quizzes generated for each material. Select one to review, edit or publish it.</p>
+        </div>
+        <button type="button" className="cms-button is-primary" disabled={!materials} onClick={() => setGenerating(true)}>+ Generate</button>
       </div>
 
-      <section className="cms-card" aria-labelledby="choose-material">
-        <div>
-          <h2 id="choose-material">Choose material</h2>
-          <p className="cms-muted">Use the dropdown to pick one of the {materials?.length ?? 10} materials.</p>
-        </div>
-        <Field id="ai-material" label="Material" required>
-          <select id="ai-material" className="cms-input" value={material?.id ?? ""} onChange={(e) => setMaterialId(e.target.value)}>
-            {materials?.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
-        </Field>
-      </section>
+      <div className="cms-tabs" role="group" aria-label="Type">
+        {[["", "All"], ...AI_TYPES].map(([id, label]) => (
+          <button key={id} type="button" className="cms-tab" aria-pressed={type === id} onClick={() => setType(id)}>{label}</button>
+        ))}
+      </div>
+      <input type="search" className="cms-input" placeholder="Search material…" aria-label="Search material" value={query} onChange={(e) => setQuery(e.target.value)} />
 
-      {material && (
-        <>
-          <AiStep
-            number={1}
-            title="Summary"
-            intro="Generated from the material video. Admin can regenerate until it is right."
-            status={content.summary?.status}
-            hasContent={Boolean(content.summary)}
-            busy={busy === "summary"}
-            generateLabel="Generate summary"
-            publishLabel="Publish summary"
-            onGenerate={() => run("summary", buatRingkasan)}
-            onPublish={() => run("summary", terbitkanRingkasan)}
-          >
-            <p>{content.summary?.text}</p>
-          </AiStep>
+      {!shown && <p className="cms-empty">Loading…</p>}
+      {shown && <AiItemTable items={shown} onSelect={setEditingId} />}
 
-          <AiStep
-            number={2}
-            title="Practice quiz"
-            intro="Multiple-choice questions with an answer key and short explanation."
-            status={content.quiz?.status}
-            hasContent={Boolean(content.quiz)}
-            busy={busy === "quiz"}
-            generateLabel="Generate quiz"
-            publishLabel="Publish quiz"
-            onGenerate={() => run("quiz", buatSoal)}
-            onPublish={() => run("quiz", terbitkanSoal)}
-          >
-            {content.quiz && <QuizDraft questions={content.quiz.questions} />}
-          </AiStep>
-        </>
+      {generating && (
+        <GenerateDrawer
+          materials={materials}
+          items={items ?? []}
+          onClose={() => setGenerating(false)}
+          onCreated={async (created) => {
+            await reload();
+            setGenerating(false);
+            setEditingId(created.id);
+          }}
+        />
+      )}
+      {editing && (
+        <AiEditDrawer
+          key={`${editing.id}-${editing.updatedAt}`}
+          item={editing}
+          material={materials?.find((m) => m.id === editing.materialId)}
+          onSaved={reload}
+          onClose={() => setEditingId(null)}
+        />
       )}
     </CmsLayout>
   );
