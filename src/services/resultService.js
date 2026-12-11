@@ -48,3 +48,18 @@ export async function ubahNilai(materialId, studentIds, stage, value) {
     row.stages = stages;
   }
 }
+
+// CMS: poin pelanggaran. rows = [{ studentId, category, materialId, date, points, note }]
+let nextPointId = 1;
+
+export async function tambahPoin(rows) {
+  db.violationPoints.push(...rows.map((row) => ({ ...row, id: `new-v${nextPointId++}` })));
+}
+
+export async function ubahPoin(id, changes) {
+  db.violationPoints = db.violationPoints.map((row) => (row.id === id ? { ...row, ...changes } : row));
+}
+
+export async function hapusPoin(id) {
+  db.violationPoints = db.violationPoints.filter((row) => row.id !== id);
+}

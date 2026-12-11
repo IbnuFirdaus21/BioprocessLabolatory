@@ -13,7 +13,7 @@ export const helpGuides = [
   { id: "page", icon: "✎", title: "Page Editor", summary: "Change the text and photos shown on the homepage.",
     steps: ["Open Page Editor and choose a section tab.", "Edit the text or choose a new JPG/PNG photo (max 5 MB).", "Press the Save button of that card."] },
   { id: "scores", icon: "📊", title: "Scores and Points", summary: "Enter scores and record violation points.",
-    steps: ["Open Scores and Points and pick the material.", "Check students, enter one score and press Apply, or turn off Fill batch to type per cell.", "Scores must be between 0 and 100."] },
+    steps: ["Open Scores and Points and pick the material.", "Scores tab: check students, enter one score and press Apply, or turn off Fill batch to type per cell. Scores must be between 0 and 100.", "Violation points tab: check the students, choose a category, points and date, then record."] },
   { id: "log", icon: "🕒", title: "Activity log", summary: "See who changed what, and when.",
     steps: ["Open Log and choose a date range.", "Filter by assistant or mode.", "Select View to see the before and after values."] },
   { id: "account", icon: "👤", title: "Account and login", summary: "Sign in, reset your password and manage your account.",

@@ -24,6 +24,7 @@
 .cms-menu-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
 
 .cms-content { flex: 1; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 32px; }
+.cms-content > * { flex-shrink: 0; }
 .cms-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
 
 .cms-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
