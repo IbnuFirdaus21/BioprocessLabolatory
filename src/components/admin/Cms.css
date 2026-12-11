@@ -89,3 +89,9 @@
   .cms-content { padding: 20px 16px; }
   .cms-filters, .cms-grid { grid-template-columns: 1fr; }
 }
+
+/* Ikon Bootstrap Icons */
+.cms-bi { display: inline-block; line-height: 1; vertical-align: -0.125em; }
+.cms-guide-icon .cms-bi { font-size: 20px; color: #2d5239; }
+.cms-close .cms-bi { font-size: 14px; }
+.cms-range-button { gap: 8px; }

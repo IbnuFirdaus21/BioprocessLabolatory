@@ -3,6 +3,7 @@ import logo from "../../../assets/icons/icon.png";
 import "../Cms.css";
 import "../CmsForms.css";
 import "./CmsAuth.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 function AuthShell({ children }) {
   return (

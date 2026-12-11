@@ -1,5 +1,6 @@
 // Pilih foto (JPG/PNG, maks 5 MB). Memeriksa isi file dan mengirim hasilnya ke atas.
 import { useId } from "react";
+import Icon from "../Icon";
 
 function PhotoPicker({ label, multiple, files, onPick, error, optional }) {
   const id = useId();
@@ -12,7 +13,7 @@ function PhotoPicker({ label, multiple, files, onPick, error, optional }) {
         {optional ? " (optional)" : " *"}
       </label>
       <label className="cms-photo-picker">
-        {names || `↑ Choose ${multiple ? "one or more photos" : "an image"} (JPG / PNG, max 5 MB${multiple ? " each" : ""})`}
+        {names || <><Icon name="upload" /> {`Choose ${multiple ? "one or more photos" : "an image"} (JPG / PNG, max 5 MB${multiple ? " each" : ""})`}</>}
         <input
           id={id}
           type="file"

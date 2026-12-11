@@ -1,4 +1,5 @@
 import { formatLogTime } from "../../../utils/logTime";
+import Icon from "../Icon";
 
 function LogTable({ entries, onView }) {
   return (
@@ -6,7 +7,7 @@ function LogTable({ entries, onView }) {
       <table className="cms-table cms-log-table">
         <thead>
           <tr>
-            <th scope="col">Time ▾</th>
+            <th scope="col">Time <Icon name="chevron-down" /></th>
             <th scope="col">Assistant</th>
             <th scope="col">Via</th>
             <th scope="col">Mode</th>

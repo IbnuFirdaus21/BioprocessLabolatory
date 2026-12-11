@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "./Icon";
 
 function PasswordInput({ id, value, onChange, placeholder, autoComplete, invalid }) {
   const [shown, setShown] = useState(false);
@@ -15,7 +16,7 @@ function PasswordInput({ id, value, onChange, placeholder, autoComplete, invalid
         onChange={(e) => onChange(e.target.value)}
       />
       <button type="button" aria-label={shown ? "Hide password" : "Show password"} onClick={() => setShown(!shown)}>
-        {shown ? "🙈" : "👁"}
+        <Icon name={shown ? "eye-slash" : "eye"} />
       </button>
     </div>
   );

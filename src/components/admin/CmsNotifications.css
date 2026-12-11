@@ -10,7 +10,7 @@
 .cms-bell-panel ul { list-style: none; margin: 0; padding: 0; }
 .cms-bell-panel li { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-top: 1px solid #eadfc4; font-size: 13px; }
 .cms-bell-panel li.is-unread { background: #fbf4e6; }
-.cms-bell-panel li.is-unread strong::before { content: "● "; font-size: 9px; }
+.cms-bell-panel li.is-unread strong::before { content: "\F287"; font-family: "bootstrap-icons"; font-size: 8px; margin-right: 6px; color: #2d5239; vertical-align: middle; }
 .cms-bell-panel li span, .cms-bell-panel li time { color: #68756b; font-size: 12px; }
 .cms-bell-panel li button { align-self: flex-end; border: 0; background: none; color: #2d5239; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
 

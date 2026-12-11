@@ -6,6 +6,7 @@ import { useCmsText } from "../../hooks/useCmsText";
 import { keluar } from "../../services/authService";
 import "./Cms.css";
 import "./CmsForms.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 const MENU = [
   ["practicalNeeds", "/admin/practical-needs"],

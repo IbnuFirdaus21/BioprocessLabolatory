@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RANGE_PRESETS, endOfDay, fromInputDate, presetRange, rangeLabel, toInputDate } from "../../../utils/dateRange";
+import Icon from "../Icon";
 
 function DateRangeMenu({ range, onChange }) {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ function DateRangeMenu({ range, onChange }) {
   return (
     <div className="cms-menu-pop">
       <button type="button" className="cms-button cms-range-button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        📅 {rangeLabel(range)} ▾
+        <Icon name="calendar3" /> {rangeLabel(range)} <Icon name="chevron-down" />
       </button>
       {open && (
         <div className="cms-pop" role="menu">

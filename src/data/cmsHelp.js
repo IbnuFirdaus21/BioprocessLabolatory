@@ -6,17 +6,17 @@ export const helpContact = {
 };
 
 export const helpGuides = [
-  { id: "materials", icon: "📖", title: "Materials", summary: "Add, edit and publish learning materials with PDF and video.",
+  { id: "materials", icon: "book", title: "Materials", summary: "Add, edit and publish learning materials with PDF and video.",
     steps: ["Open Material and choose + Add material.", "Add the PDF, YouTube link, assistant name and contact.", "Set the status to Published and save."] },
-  { id: "practical", icon: "⬆", title: "Practical Needs files", summary: "Upload schedules, teams, guidebooks and workbooks.",
+  { id: "practical", icon: "upload", title: "Practical Needs files", summary: "Upload schedules, teams, guidebooks and workbooks.",
     steps: ["Open Practical Needs and choose Upload file.", "Pick the category, then choose the PDF.", "Publish it. Only one file per category is shown to students. When a new batch starts, replace the file."] },
-  { id: "page", icon: "✎", title: "Page Editor", summary: "Change the text and photos shown on the homepage.",
+  { id: "page", icon: "pencil-square", title: "Page Editor", summary: "Change the text and photos shown on the homepage.",
     steps: ["Open Page Editor and choose a section tab.", "Edit the text or choose a new JPG/PNG photo (max 5 MB).", "Press the Save button of that card."] },
-  { id: "scores", icon: "📊", title: "Scores and Points", summary: "Enter scores and record violation points.",
+  { id: "scores", icon: "bar-chart-line", title: "Scores and Points", summary: "Enter scores and record violation points.",
     steps: ["Open Scores and Points and pick the material.", "Scores tab: check students, enter one score and press Apply, or turn off Fill batch to type per cell. Scores must be between 0 and 100.", "Violation points tab: check the students, choose a category, points and date, then record."] },
-  { id: "log", icon: "🕒", title: "Activity log", summary: "See who changed what, and when.",
+  { id: "log", icon: "clock-history", title: "Activity log", summary: "See who changed what, and when.",
     steps: ["Open Log and choose a date range.", "Filter by assistant or mode.", "Select View to see the before and after values."] },
-  { id: "account", icon: "👤", title: "Account and login", summary: "Sign in, reset your password and manage your account.",
+  { id: "account", icon: "person-circle", title: "Account and login", summary: "Sign in, reset your password and manage your account.",
     steps: ["Use Forgot password on the login page if you cannot sign in.", "Change your password in Settings › Security.", "Log out of other devices in Settings › Active sessions."] },
 ];
 

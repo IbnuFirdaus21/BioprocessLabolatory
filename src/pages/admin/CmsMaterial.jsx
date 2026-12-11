@@ -6,6 +6,7 @@ import { ubahMateri } from "../../services/materialAdminService";
 import { formatContact } from "../../utils/contact";
 import { validatePdf } from "../../utils/validateUpload";
 import "../../components/admin/CmsPages.css";
+import Icon from "../../components/admin/Icon";
 
 function CmsMaterial() {
   const { materials, reload } = useCmsMaterials();
@@ -69,7 +70,7 @@ function CmsMaterial() {
                   }}
                 />
               </label>
-              <span className="cms-chevron" aria-hidden="true">›</span>
+              <span className="cms-chevron" aria-hidden="true"><Icon name="chevron-right" /></span>
             </li>
           ))}
         </ul>

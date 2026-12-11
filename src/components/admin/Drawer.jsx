@@ -1,5 +1,6 @@
 // Panel samping kanan. Memakai <dialog> bawaan agar fokus dan tombol Esc tertangani.
 import { useEffect, useRef } from "react";
+import Icon from "./Icon";
 
 function Drawer({ title, subtitle, onClose, footer, children }) {
   const ref = useRef(null);
@@ -25,7 +26,7 @@ function Drawer({ title, subtitle, onClose, footer, children }) {
           <h2>{title}</h2>
           <p className="cms-muted">{subtitle}</p>
         </div>
-        <button type="button" className="cms-close" aria-label="Close" onClick={onClose}>✕</button>
+        <button type="button" className="cms-close" aria-label="Close" onClick={onClose}><Icon name="x-lg" /></button>
       </div>
       <div className="cms-drawer-body">{children}</div>
       <div className="cms-drawer-foot">{footer}</div>

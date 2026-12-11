@@ -6,6 +6,7 @@ import PdfPanel from "../PdfPanel";
 import { buatMateri, hapusMateri, ubahMateri } from "../../../services/materialAdminService";
 import { formatContact, parseContact } from "../../../utils/contact";
 import { formatSize, validatePdf, validateYouTube } from "../../../utils/validateUpload";
+import Icon from "../Icon";
 
 function MaterialDrawer({ material, onSaved, onClose }) {
   const editing = Boolean(material);
@@ -130,7 +131,7 @@ function MaterialDrawer({ material, onSaved, onClose }) {
             </div>
             {editing && (
               <p className="cms-muted">
-                Video: <span className={`cms-badge ${videoLinked ? "cms-badge-published" : "cms-badge-draft"}`}>{videoLinked ? "✓ Linked" : "Not linked"}</span>
+                Video: <span className={`cms-badge ${videoLinked ? "cms-badge-published" : "cms-badge-draft"}`}>{videoLinked ? <><Icon name="check-circle-fill" /> Linked</> : "Not linked"}</span>
               </p>
             )}
           </div>

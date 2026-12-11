@@ -4,6 +4,7 @@ import GuideDrawer from "../../components/admin/help/GuideDrawer";
 import MessageDrawer from "../../components/admin/help/MessageDrawer";
 import { helpContact, helpFaq, helpGuides } from "../../data/cmsHelp";
 import "../../components/admin/CmsPages.css";
+import Icon from "../../components/admin/Icon";
 
 function CmsHelp() {
   const [query, setQuery] = useState("");
@@ -28,10 +29,10 @@ function CmsHelp() {
       <div className="cms-guides">
         {guides.map((g) => (
           <article key={g.id} className="cms-card cms-guide">
-            <span className="cms-guide-icon" aria-hidden="true">{g.icon}</span>
+            <span className="cms-guide-icon" aria-hidden="true"><Icon name={g.icon} /></span>
             <h3>{g.title}</h3>
             <p className="cms-muted">{g.summary}</p>
-            <button type="button" className="cms-link-button" onClick={() => setGuide(g)}>Read guide →</button>
+            <button type="button" className="cms-link-button" onClick={() => setGuide(g)}>Read guide <Icon name="arrow-right" /></button>
           </article>
         ))}
       </div>
@@ -43,7 +44,7 @@ function CmsHelp() {
           {faqs.map((f, i) => (
             <div key={f.q} className="cms-faq-item">
               <button type="button" aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? -1 : i)}>
-                {f.q} <span aria-hidden="true">{openFaq === i ? "▴" : "▾"}</span>
+                {f.q} <Icon name={openFaq === i ? "chevron-up" : "chevron-down"} />
               </button>
               {openFaq === i && <p className="cms-muted">{f.a}</p>}
             </div>

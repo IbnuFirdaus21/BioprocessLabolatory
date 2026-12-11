@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Field from "../Field";
 import { kirimKodeReset } from "../../../services/authService";
+import Icon from "../Icon";
 
 function EmailStep({ onSent }) {
   const [email, setEmail] = useState("");
@@ -37,7 +38,7 @@ function EmailStep({ onSent }) {
         />
       </Field>
       <button type="submit" className="cms-button is-primary" disabled={busy}>Send verification code</button>
-      <Link className="cms-link" to="/admin/login">← Back to login</Link>
+      <Link className="cms-link" to="/admin/login"><Icon name="arrow-left" /> Back to login</Link>
     </form>
   );
 }

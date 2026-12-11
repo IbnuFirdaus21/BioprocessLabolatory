@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { daftarNotifikasi, tandaiDibaca, tandaiSemuaDibaca } from "../../services/notificationService";
 import { timeAgo } from "../../utils/timeAgo";
 import "./CmsNotifications.css";
+import Icon from "./Icon";
 
 function NotificationBell() {
   const [items, setItems] = useState([]);
@@ -50,9 +51,9 @@ function NotificationBell() {
             <h2>
               Notifications {unread > 0 && <span className="cms-badge cms-badge-draft">{unread} new</span>}
             </h2>
-            <button type="button" aria-label="Mark all as read" onClick={() => tandaiSemuaDibaca().then(reload)}>✓</button>
-            <Link to="/admin/settings" aria-label="Notification settings" onClick={() => setOpen(false)}>⚙</Link>
-            <button type="button" aria-label="Close" onClick={() => setOpen(false)}>✕</button>
+            <button type="button" aria-label="Mark all as read" onClick={() => tandaiSemuaDibaca().then(reload)}><Icon name="check2-all" /></button>
+            <Link to="/admin/settings" aria-label="Notification settings" onClick={() => setOpen(false)}><Icon name="gear" /></Link>
+            <button type="button" aria-label="Close" onClick={() => setOpen(false)}><Icon name="x-lg" /></button>
           </header>
           {items.length === 0 && <p className="cms-empty">No notifications.</p>}
           <ul>

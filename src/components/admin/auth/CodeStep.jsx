@@ -1,6 +1,7 @@
 import { useState } from "react";
 import CodeInput from "./CodeInput";
 import { DEMO_RESET_CODE, kirimKodeReset, verifikasiKodeReset } from "../../../services/authService";
+import Icon from "../Icon";
 
 function CodeStep({ email, onVerified, onBack }) {
   const [code, setCode] = useState("");
@@ -43,7 +44,7 @@ function CodeStep({ email, onVerified, onBack }) {
       <p className="cms-muted">
         Didn’t receive the code? <button type="button" className="cms-link" onClick={resend}>Resend code</button>
       </p>
-      <button type="button" className="cms-link" onClick={onBack}>← Use a different email</button>
+      <button type="button" className="cms-link" onClick={onBack}><Icon name="arrow-left" /> Use a different email</button>
     </form>
   );
 }
